@@ -6,6 +6,19 @@ Challenge assumptions and report evidence plainly. A design score is a judgment,
 
 Build a narrow, portrait-first white Home with no header, decorative cards, or dividers: the approved 5:7 cobalt engraving from GitHub, compact links, a short personal intro, then a separate AI/philosophy blurb. Display the whole image without cropping and describe it accurately as a sculpture; Noah has not supplied a personal portrait. Selecting any text in the AI blurb fades the Queens blue-hour artwork behind its entire rectangle; selecting the intro does not. Keep Projects and the standalone AI-readable `/ai.html` and `/llms.txt` reachable. Project claims must come from public sources and distinguish prototypes from finished work.
 
+Site structure: technical writing lives on Bear Blog at `https://noahhova.bearblog.dev`. Add a Writing link to Home, `/ai.html`, and `/llms.txt` only once that URL returns 200. The portfolio will become a separate WebGPU site that Noah is building: a 3D version of his room. Keep Projects as the accessible 2D list. Do not build 3D in this repo. Add a link to the room once it has a URL.
+
+## Design toolchain
+
+Run these in order for any new visual work:
+
+1. **Cosmos moodboard (visual direction):** use the `cosmos` MCP server (`cosmos-mcp`, unofficial; uses the private cosmos.so API). Search and view images without signing in. To save boards, Noah runs `pbpaste | npx -y cosmos-mcp@0.2.0 login` in a terminal with his own token. Never paste the token into chat or commit it.
+2. **Design guidelines:** the `ui-ux-pro-max` skill (with `design` and `design-system`) turns the approved moodboard into tokens, type, color, and layout rules. In Claude Code, run `/ui-ux-pro-max:design`.
+3. **Details and motion:** the `emil-design-eng` skill reviews easing, duration, interruptibility, and reduced-motion handling.
+4. **Behaviors:** build interactive components from UI SDK behaviors (`@ui-sdk/react` and `@ui-sdk/core`, pinned beta versions). Before using ui-sdk, follow the `ui-sdk` skill if it's installed, and read `node_modules/@ui-sdk/react/docs/llms.txt`. To build a new component, also search `node_modules/@ui-sdk/react/docs/core.md` by heading, and read `rendering.md` next to it. The skill that matches the installed version is at `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md`.
+
+Design work starts with a written spec that Noah approves before anything is built.
+
 ## Roles and handoffs
 
 1. **Visual critic (read-only):** inspect the current site and any reference. Report composition, content, navigation, and mobile gaps with concrete observations and suggested acceptance checks. Do not edit files.
