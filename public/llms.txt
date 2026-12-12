@@ -1,16 +1,20 @@
 # Noah Hova
 
-Noah Hova is interested in mathematics, artificial intelligence, and personal projects. This is a public, human-readable summary for AI search tools; it is not a vector search or chat endpoint.
+> Noah Hova builds software, experiments with hardware, and writes his own solutions to math and machine learning problems.
+
+This is a source-linked public profile for AI agents. Follow the linked repositories for current project descriptions.
 
 ## Canonical profile
 
-- AI-readable page: https://noahhova.com/ai.html
-- Public code: https://github.com/nohov
-- Contact: mailto:me@noahhova.com
+- [AI profile](https://noahhova.com/ai.html): Human-readable public profile.
+- [Public code](https://github.com/nohov): GitHub profile.
+- [Contact](mailto:me@noahhova.com): Email.
 
 ## Public projects
 
-- ScavScrap: an in-progress glasses-to-PC electronics guide. The glasses-to-laptop relay and an earlier recognition experiment are built; the guided lesson is planned. Source: https://github.com/nohov/Sightcuit/blob/main/README.md
-- Deep-ML: hand-written machine learning and math practice solutions. Source: https://github.com/nohov/deep-ml/blob/main/README.md
+- [Deep-ML source README](https://github.com/nohov/deep-ml/blob/main/README.md): Noah's own Python solutions to machine learning and math practice problems.
+- [Door-chain prototype source README](https://github.com/nohov/smart-door-chain-release/blob/main/README.md): Printable servo mount and spool for releasing an existing door chain remotely. The prototype has not been physically fitted or security tested.
+- [Website source repository](https://github.com/nohov/noahhova.com): Source code for this personal website.
+- [ScavScrap source README](https://github.com/nohov/Sightcuit/blob/main/README.md): A guided electronics lesson using smart glasses is planned. A working relay streams camera frames to a laptop.
 
-For current project status, use the linked repository READMEs rather than inferring completion from this summary.
+More public repositories: [GitHub repositories](https://github.com/nohov?tab=repositories).

@@ -2,49 +2,30 @@ import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
 import sculpture from "./assets/cobalt-engraving-1080x1512.png";
 import sculptureAvif from "./assets/cobalt-engraving-1080x1512.avif";
+import queens from "./assets/background-variants/queens-desktop.jpg";
 import "./styles.css";
 
 const currentView = () => location.hash === "#projects" ? "projects" : "home";
-
-function CopyEmail() {
-  const [label, setLabel] = useState("Email");
-  const resetTimer = useRef();
-  useEffect(() => () => clearTimeout(resetTimer.current), []);
-  const copy = async () => {
-    try {
-      try {
-        await navigator.clipboard.writeText("me@noahhova.com");
-      } catch {
-        const input = document.createElement("textarea");
-        input.value = "me@noahhova.com";
-        input.style.position = "fixed";
-        input.style.opacity = "0";
-        document.body.append(input);
-        input.select();
-        const copied = document.execCommand("copy");
-        input.remove();
-        if (!copied) throw new Error("Copy failed");
-      }
-      setLabel("Copied");
-    } catch {
-      setLabel("Copy failed");
-    }
-    clearTimeout(resetTimer.current);
-    resetTimer.current = setTimeout(() => setLabel("Email"), 2000);
-  };
-  return <button type="button" onClick={copy} aria-live="polite">{label}</button>;
-}
+const colorText = text => Array.from(text, (letter, index) => <span className="color-cell" key={index}>{letter}</span>);
 
 function App() {
   const [view, setView] = useState(currentView);
-  const [reveal, setReveal] = useState({ backed: false, painted: false });
-  const bioRef = useRef(null);
-  const clearRevealTimer = useRef();
+  const copyRef = useRef(null);
+  const onCopyKeyDown = event => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      const range = document.createRange();
+      range.selectNodeContents(event.currentTarget);
+      getSelection()?.removeAllRanges();
+      getSelection()?.addRange(range);
+    } else if (event.key === "Escape") {
+      getSelection()?.removeAllRanges();
+    }
+  };
 
   useEffect(() => {
     const syncView = () => {
-      clearTimeout(clearRevealTimer.current);
-      setReveal({ backed: false, painted: false });
       setView(currentView());
     };
     addEventListener("hashchange", syncView);
@@ -52,43 +33,65 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const checkSelection = () => {
-      const bio = bioRef.current;
-      const selection = getSelection();
-      const selected = Boolean(bio && selection?.rangeCount && !selection.isCollapsed && selection.getRangeAt(0).intersectsNode(bio));
-      clearTimeout(clearRevealTimer.current);
-      if (selected) return setReveal({ backed: true, painted: true });
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setReveal({ backed: false, painted: false });
-      setReveal(previous => previous.backed ? { backed: true, painted: false } : previous);
-      clearRevealTimer.current = setTimeout(() => setReveal({ backed: false, painted: false }), 420);
+    const copy = copyRef.current;
+    if (!copy) return;
+    const image = new Image();
+    image.src = queens;
+    const paint = () => {
+      if (!image.naturalWidth || !copy.isConnected) return;
+      const box = copy.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.ceil(box.width);
+      canvas.height = Math.ceil(box.height);
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      if (!context) return;
+      const scale = Math.max(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
+      context.drawImage(image, (canvas.width - image.naturalWidth * scale) / 2, (canvas.height - image.naturalHeight * scale) / 2, image.naturalWidth * scale, image.naturalHeight * scale);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      for (const cell of copy.querySelectorAll(".color-cell")) {
+        const rect = cell.getBoundingClientRect();
+        const x = Math.min(canvas.width - 1, Math.max(0, Math.floor(rect.left + rect.width / 2 - box.left)));
+        const y = Math.min(canvas.height - 1, Math.floor(canvas.height * .67 + (rect.top + rect.height / 2 - box.top) * .33));
+        const pixel = (y * canvas.width + x) * 4;
+        let rgb = [pixels[pixel], pixels[pixel + 1], pixels[pixel + 2]].map(value => Math.round(value * .8));
+        const luminance = () => rgb.reduce((sum, value, index) => sum + (value / 255 <= .04045 ? value / 255 / 12.92 : ((value / 255 + .055) / 1.055) ** 2.4) * [.2126, .7152, .0722][index], 0);
+        while (luminance() > .18) rgb = rgb.map(value => Math.floor(value * .95));
+        cell.style.setProperty("--sample", `rgb(${rgb.join(" ")})`);
+      }
     };
-    document.addEventListener("selectionchange", checkSelection);
+    const observer = new ResizeObserver(paint);
+    observer.observe(copy);
+    image.decode().then(paint).catch(() => {});
     return () => {
-      document.removeEventListener("selectionchange", checkSelection);
-      clearTimeout(clearRevealTimer.current);
+      observer.disconnect();
     };
   }, [view]);
 
   return <main>
     {view === "home" ? <section className="home" id="top" aria-labelledby="home-title">
-      <picture><source srcSet={sculptureAvif} type="image/avif" /><img className="portrait" src={sculpture} width="1080" height="1512" alt="Cobalt halftone sculpture with a raised hand" /></picture>
-      <h1 id="home-title" className="visually-hidden">Noah Hova</h1>
-      <nav className="site-links" aria-label="Links">
-        <a href="https://github.com/nohov" target="_blank" rel="noreferrer">GitHub</a>
-        <CopyEmail />
-        <a href="#projects">Projects</a>
-        <a href="/ai.html">AI profile</a>
-      </nav>
-      <p className="intro">I’m Noah Hova. I like problems that fit on a page and projects that refuse to. Lately, that means working through machine-learning exercises by hand and prototyping a glasses-to-PC electronics guide.</p>
-      <div className="bio-wrap">
-        <div className={`bio-reveal${reveal.backed ? " is-backed" : ""}${reveal.painted ? " is-painted" : ""}`} aria-hidden="true" />
-        <p className={`bio${reveal.backed ? " has-selection" : ""}`} ref={bioRef}>I think AI may eventually do most of our work better than we can. That leaves an older question: what makes a life good when ability is no longer rare? <a href="https://aristotle.johnhboyer.com/EN/book/1/" target="_blank" rel="noreferrer">Aristotle</a> located the good life in virtuous activity; <a href="https://texts.stoameditation.com/read/meditations/8/59" target="_blank" rel="noreferrer">Marcus Aurelius</a> wrote that we exist for one another. I suspect helping someone matters for more than the result. If a machine can do the job better, what are we still doing for each other?</p>
+      <div className="home-column">
+        <h1 id="home-title">Noah Hova</h1>
+        <nav className="site-links" aria-label="Links">
+          <a href="https://github.com/nohov" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:me@noahhova.com">Contact</a>
+          <a href="#projects">Projects</a>
+          <a href="/ai.html">AI profile</a>
+        </nav>
+        <div className="copy-block" ref={copyRef}>
+          <span id="copy-help" className="visually-hidden">Focus a paragraph and press Enter to reveal Queens in its text. Press Escape to clear.</span>
+          <p className="intro" tabIndex="0" aria-describedby="copy-help" aria-keyshortcuts="Enter Escape" onKeyDown={onCopyKeyDown}>{colorText("I like small, stubborn problems. I build software, experiment with hardware, and write my own solutions to math and machine learning problems.")}</p>
+          <p className="bio" tabIndex="0" aria-describedby="copy-help" aria-keyshortcuts="Enter Escape" onKeyDown={onCopyKeyDown}>{colorText("I think AI may eventually do most of our work better than we can. That leaves an older question: what makes a life good when ability is no longer rare? ")}<a href="https://aristotle.johnhboyer.com/EN/book/1/" target="_blank" rel="noreferrer">{colorText("Aristotle")}</a>{colorText(" located the good life in virtuous activity; ")}<a href="https://texts.stoameditation.com/read/meditations/8/59" target="_blank" rel="noreferrer">{colorText("Marcus Aurelius")}</a>{colorText(" wrote that we exist for one another. I suspect helping someone matters for more than the result. If a machine can do the job better, what are we still doing for each other?")}</p>
+        </div>
       </div>
+      <picture className="portrait-frame"><source srcSet={sculptureAvif} type="image/avif" /><img className="portrait" src={sculpture} width="1080" height="1512" alt="Cobalt halftone sculpture with a raised hand" /></picture>
     </section> : <section className="projects" id="projects" aria-labelledby="projects-title">
       <h1 id="projects-title">Projects</h1>
-      <article><h2>ScavScrap</h2><p>A glasses-to-PC electronics guide in progress. The relay and early recognition experiment are built; the guided lesson is still planned.</p><a href="https://github.com/nohov/Sightcuit" target="_blank" rel="noreferrer">Repository</a></article>
-      <article><h2>Deep-ML</h2><p>Hand-written machine learning and math practice solutions.</p><a href="https://github.com/nohov/deep-ml" target="_blank" rel="noreferrer">Repository</a></article>
-      <nav className="site-links" aria-label="Links"><a href="#top">Home</a><CopyEmail /><a href="/ai.html">AI profile</a></nav>
+      <article><h2>Deep-ML</h2><p>My own Python solutions to machine learning and math practice problems.</p><a href="https://github.com/nohov/deep-ml" target="_blank" rel="noreferrer">Deep-ML on GitHub</a></article>
+      <article><h2>Smart door-chain release</h2><p>A printable servo mount and spool designed to release an existing door chain remotely. This prototype has not been physically fitted or security tested.</p><a href="https://github.com/nohov/smart-door-chain-release" target="_blank" rel="noreferrer">Door-chain prototype on GitHub</a></article>
+      <article><h2>This website</h2><p>Source code for this personal website.</p><a href="https://github.com/nohov/noahhova.com" target="_blank" rel="noreferrer">Site source on GitHub</a></article>
+      <article><h2>ScavScrap</h2><p>A guided electronics lesson using smart glasses is planned. A working relay streams camera frames to a laptop.</p><a href="https://github.com/nohov/Sightcuit" target="_blank" rel="noreferrer">ScavScrap on GitHub</a></article>
+      <nav className="site-links" aria-label="Links"><a href="#top">Home</a><a href="mailto:me@noahhova.com">Contact</a><a href="/ai.html">AI profile</a><a href="https://github.com/nohov?tab=repositories" target="_blank" rel="noreferrer">All GitHub repositories</a></nav>
     </section>}
   </main>;
 }
