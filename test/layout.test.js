@@ -258,7 +258,7 @@ test("words-first Home and Projects stay simple and usable", async () => {
   } finally { await server.close(); }
 });
 
-test("README stays readable and consistent without JavaScript", async () => {
+test("white Shell profile works without JavaScript", async () => {
   const server = await createServer({ server: { host: "127.0.0.1", port: 0 } });
   await server.listen();
   const base = `http://127.0.0.1:${server.httpServer.address().port}/`;
@@ -266,11 +266,6 @@ test("README stays readable and consistent without JavaScript", async () => {
     for (const type of [chromium, firefox, webkit]) {
       const browser = await type.launch();
       try {
-        const home = await browser.newPage();
-        await home.goto(base);
-        await home.locator('.intro').waitFor();
-        const homeType = await home.evaluate(() => ({ body: getComputedStyle(document.documentElement).fontFamily, heading: getComputedStyle(document.querySelector("h1")).fontFamily, headingSize: getComputedStyle(document.querySelector("h1")).fontSize, introSize: getComputedStyle(document.querySelector(".intro")).fontSize }));
-        await home.close();
         const page = await browser.newPage({ javaScriptEnabled: false });
         const errors = [];
         page.on("pageerror", e => errors.push(e.message));
@@ -278,30 +273,25 @@ test("README stays readable and consistent without JavaScript", async () => {
           await page.setViewportSize(size);
           await page.goto(base + "ai.html");
           assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1);
-          assert.equal((await page.locator("h1").textContent()).trim(), "Noah Hova");
-          assert.match(await page.locator(".document-bar").textContent(), /AI PROFILE/i);
-          assert.equal(await page.locator("h2, h3, header, footer, .eyebrow").count(), 0, "README retains old page chrome");
+          assert.match(await page.locator("h1").innerText(), /Noah Hova.*Queens, NY/);
+          assert.deepEqual(await page.locator("h2").allInnerTexts(), [
+            "noah ~ $ whoami", "noah ~ $ ls projects/", "noah ~ $ cat contact.txt",
+          ]);
+          assert.equal(await page.locator(".document-bar").count(), 0);
           const layout = await page.evaluate(() => ({
             width: document.documentElement.scrollWidth,
-            main: document.querySelector("main").getBoundingClientRect().toJSON(),
-            body: getComputedStyle(document.documentElement).fontFamily,
-            heading: getComputedStyle(document.querySelector("h1")).fontFamily,
-            headingSize: getComputedStyle(document.querySelector("h1")).fontSize,
-            introSize: getComputedStyle(document.querySelector(".intro")).fontSize,
-            factsBottom: document.querySelector(".facts").getBoundingClientRect().bottom,
-            rawBottom: document.querySelector(".document-bar a").getBoundingClientRect().bottom,
+            background: getComputedStyle(document.documentElement).backgroundColor,
+            font: getComputedStyle(document.querySelector("main")).fontFamily,
+            lastLink: document.querySelector("main > :last-child a")?.getAttribute("href"),
           }));
-          assert.ok(layout.width <= size.width, `${type.name()} ${size.width}: README overflows`);
-          assert.ok(layout.main.width <= 560, "README is wider than the site");
-          assert.equal(layout.body, homeType.body);
-          assert.equal(layout.heading, homeType.heading);
-          assert.ok(parseFloat(layout.headingSize) >= parseFloat(homeType.headingSize));
-          assert.equal(layout.introSize, homeType.introSize);
-          assert.ok(layout.rawBottom <= size.height - 16, "agent file link is below the first screen");
-          assert.equal(await page.locator(".document-bar a").getAttribute("href"), "/llms.txt");
-          for (const link of await page.locator("nav a, .source a, .facts a").all()) {
+          assert.ok(layout.width <= size.width, type.name() + " profile overflow at " + size.width);
+          assert.equal(layout.background, "rgb(255, 255, 255)");
+          assert.match(layout.font, /monospace/);
+          assert.equal(layout.lastLink, "/llms.txt");
+          for (const link of await page.locator("a").all()) {
             const rect = await link.boundingBox();
-            assert.ok((await link.getAttribute("href")) && rect.width >= 43 && rect.height >= 43, "small or dead README link");
+            assert.ok(await link.getAttribute("href"));
+            if (size.width <= 600) assert.ok(rect.width >= 43 && rect.height >= 43, "small mobile profile link");
           }
           assert.equal(await page.locator("a[href='/llms.txt']").count(), 1);
           assert.equal(await page.locator(".project").count(), 4);

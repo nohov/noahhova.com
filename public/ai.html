@@ -21,26 +21,30 @@
       :root { font-family: monospace; color: #20232b; background: #fff; }
       * { box-sizing: border-box; }
       body { margin: 0; }
-      a { color: #263caf; text-underline-offset: 3px; }
+      a { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+      a:hover, a:focus-visible { text-decoration: underline; }
       a:focus-visible { outline: 2px solid #263caf; outline-offset: 3px; }
-      main { width: min(calc(100% - 40px), 560px); margin: 0 auto 80px; }
-      h1::before { content: "# "; }
-      .project strong::before { content: "## "; }
-      main { font: 13px/1.55 monospace; overflow-wrap: anywhere; }
-      main a { color: inherit; }
-      h1 { font-size: 26px; margin: 0 0 12px; }
-      .intro { margin: 0 0 20px; }
-      .facts p, .project p { margin: 0; }
-      .facts, .project { margin-bottom: 16px; }
-      .facts a, .source a, main nav a, .document-bar a { display: inline-flex; align-items: center; min-height: 44px; }
-      .document-bar { display: flex; gap: 16px; align-items: center; }
+      main { width: min(100% - 40px, 534px); margin: 24px auto 72px; font-size: 14px; line-height: 1.55; }
+      h1, h2, p { font: inherit; margin: 0; }
+      h2 a { display: inline-block; }
+      h2 { color: #13171e; font-weight: bold; margin: 19px 0 4px; }
+      h2:first-child { margin-top: 0; }
+      h2 b, .project a { color: #1d2b8c; }
+      h2 span { color: #666c75; }
+      .project { display: grid; grid-template-columns: 16ch 1fr; gap: 1ch; color: #565c66; align-items: center; }
+      .contact a, footer a { display: block; width: fit-content; }
+      footer { margin-top: 24px; font-size: 12px; color: #545a65; }
+      @media (max-width: 600px), (pointer: coarse) {
+        main { font-size: 13px; margin-top: 12px; }
+        .project { grid-template-columns: 13ch 1fr; }
+        main a { min-height: 44px; padding-block: 12px; }
+      }
       @media (hover: hover) and (pointer: fine) {
         :root, body * { cursor: url("/cross.svg") 8 8, crosshair; }
-
       }
     </style>
     <link rel="stylesheet" href="/editions.css">
-</head>
+  </head>
   <body>
     <nav class="editions" aria-label="Site edition">
       <a href="/" aria-label="Personal site" title="Personal site">
@@ -61,31 +65,23 @@
       </a>
     </nav>
     <main>
-      <div class="document-bar"><span>AI profile</span><a href="/llms.txt">/llms.txt</a></div>
-      <h1>Noah Hova</h1>
-      <p class="intro">Mathematics and applied mathematics student at Stony Brook University. From Queens, New York.</p>
-      <div class="facts">
-        <p><strong>Writing</strong> <a href="https://noahhova.bearblog.dev/">Bear Blog</a></p>
-        <p><strong>Code</strong> <a href="https://github.com/nohov">github.com/nohov</a></p>
-        <p><strong>Contact</strong> <a href="mailto:me@noahhova.com">me@noahhova.com</a></p>
+      <h2 aria-hidden="true"><b>noah</b> <span>~</span> $ whoami</h2>
+      <h1>Noah Hova &nbsp;&middot;&nbsp; Queens, NY</h1>
+      <p>Mathematics &amp; applied mathematics at Stony Brook.</p>
+
+      <h2><b>noah</b> <span>~</span> $ ls <a href="/#projects" aria-label="Projects">projects/</a></h2>
+      <div class="project"><a href="https://github.com/nohov/deep-ml">deep-ml</a>Python solutions</div>
+      <div class="project"><a href="https://github.com/nohov/smart-door-chain-release">door-chain</a>Untested prototype</div>
+      <div class="project"><a href="https://github.com/nohov/Sightcuit">scavscrap</a>Camera relay</div>
+      <div class="project"><a href="https://github.com/nohov/noahhova.com">noahhova.com</a>Site source</div>
+
+      <h2><b>noah</b> <span>~</span> $ cat contact.txt</h2>
+      <div class="contact">
+        <a href="https://github.com/nohov">github.com/nohov</a>
+        <a href="https://noahhova.bearblog.dev/">noahhova.bearblog.dev</a>
+        <a href="mailto:me@noahhova.com">me@noahhova.com</a>
       </div>
-      <div class="project">
-        <p><strong>Deep-ML.</strong> My own Python solutions to machine learning and math practice problems.</p>
-        <p class="source"><a href="https://github.com/nohov/deep-ml/blob/main/README.md">Deep-ML source README</a></p>
-      </div>
-      <div class="project">
-        <p><strong>Smart door-chain release.</strong> A printable servo mount and spool designed to release an existing door chain remotely. This prototype has not been physically fitted or security tested.</p>
-        <p class="source"><a href="https://github.com/nohov/smart-door-chain-release/blob/main/README.md">Door-chain prototype source README</a></p>
-      </div>
-      <div class="project">
-        <p><strong>This website.</strong> Source code for this personal website.</p>
-        <p class="source"><a href="https://github.com/nohov/noahhova.com">Website source repository</a></p>
-      </div>
-      <div class="project">
-        <p><strong>ScavScrap.</strong> A guided electronics lesson using smart glasses is planned. A working relay streams camera frames to a laptop.</p>
-        <p class="source"><a href="https://github.com/nohov/Sightcuit/blob/main/README.md">ScavScrap source README</a></p>
-      </div>
-      <nav aria-label="Site"><a href="/#projects">Projects</a></nav>
+      <footer><a href="/llms.txt">/llms.txt</a></footer>
     </main>
   </body>
 </html>

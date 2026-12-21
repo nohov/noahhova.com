@@ -1,8 +1,8 @@
 # Noah Hova
 
-> Noah Hova builds software, experiments with hardware, and writes his own solutions to math and machine learning problems.
+> Noah Hova is from Queens, New York, and studies mathematics and applied mathematics at Stony Brook University.
 
-This is a source-linked public profile for AI agents. Follow the linked repositories for current project descriptions.
+- [Biography](https://github.com/nohov/NoHov): Education and selected work.
 
 ## Canonical profile
 
