@@ -268,6 +268,7 @@ test("README stays readable and consistent without JavaScript", async () => {
       try {
         const home = await browser.newPage();
         await home.goto(base);
+        await home.locator('.intro').waitFor();
         const homeType = await home.evaluate(() => ({ body: getComputedStyle(document.documentElement).fontFamily, heading: getComputedStyle(document.querySelector("h1")).fontFamily, headingSize: getComputedStyle(document.querySelector("h1")).fontSize, introSize: getComputedStyle(document.querySelector(".intro")).fontSize }));
         await home.close();
         const page = await browser.newPage({ javaScriptEnabled: false });
