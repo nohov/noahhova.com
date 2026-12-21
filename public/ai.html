@@ -18,7 +18,7 @@
       }
     </script>
     <style>
-      :root { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #20232b; background: #fff; }
+      :root { font-family: monospace; color: #20232b; background: #fff; }
       * { box-sizing: border-box; }
       body { margin: 0; }
       a { color: #263caf; text-underline-offset: 3px; }
@@ -31,7 +31,7 @@
       .document-bar a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; letter-spacing: 0; }
       h1 { margin: 0 0 10px; font-size: 34px; font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
       p { margin: 0 0 16px; font-size: 18px; line-height: 1.55; }
-      .intro { margin-bottom: 18px; font-size: 21px; line-height: 1.5; }
+      .intro { margin-bottom: 18px; font-size: 13px; line-height: 1.4; }
       .facts { margin: 0 0 24px; }
       .facts p { display: flex; align-items: center; gap: 12px; margin: 0; }
       .facts strong { min-width: 58px; font-weight: 600; }
@@ -39,7 +39,8 @@
       .project { margin: 0 0 20px; }
       .project p { margin: 0; }
       .project strong { font-weight: 700; }
-      @media (max-width: 600px) { main { margin-top: 16px; } .intro { font-size: 18px; } p { font-size: 17px; } }
+      @media (max-width: 600px) { main { margin-top: 16px; } p { font-size: 17px; } }
+      @media (hover: hover) and (pointer: fine) { :root, body * { cursor: url("/cross.svg") 8 8, crosshair; } }
     </style>
   </head>
   <body>
@@ -50,6 +51,7 @@
       <p class="intro">A source-linked public profile for AI agents. Follow the linked repositories for current project descriptions.</p>
       <p>I build software, experiment with hardware, and write my own solutions to math and machine learning problems.</p>
       <div class="facts">
+        <p><strong>Writing</strong><a href="https://noahhova.bearblog.dev/">Bear Blog</a></p>
         <p><strong>Code</strong><a href="https://github.com/nohov">github.com/nohov</a></p>
         <p><strong>Contact</strong><a href="mailto:me@noahhova.com">me@noahhova.com</a></p>
       </div>

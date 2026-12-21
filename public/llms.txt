@@ -7,6 +7,7 @@ This is a source-linked public profile for AI agents. Follow the linked reposito
 ## Canonical profile
 
 - [AI profile](https://noahhova.com/ai.html): Human-readable public profile.
+- [Writing](https://noahhova.bearblog.dev/)
 - [Public code](https://github.com/nohov): GitHub profile.
 - [Contact](mailto:me@noahhova.com): Email.
 

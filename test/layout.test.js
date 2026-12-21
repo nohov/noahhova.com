@@ -99,18 +99,18 @@ test("words-first Home and Projects stay simple and usable", async () => {
           assert.equal(home.nestedSheetCount, 0, `${label}: nested white strip returned`);
           assert.equal(home.decorationCount, 0, `${label}: decoration competes with the sculpture`);
           assert.equal(home.frameInset, 0, `${label}: padding shrinks the artwork`);
-          const twoColumns = size.width >= 1080;
-          assert.ok(home.heading.top <= (twoColumns ? 64 : size.width <= 600 ? 24 : 32), `${label}: excessive empty space above the name`);
+          assert.equal(home.heading.top, size.width <= 600 ? 32 : 72);
+          assert.equal(home.headingSize, 26);
           assert.ok(Math.abs(home.portrait.left - home.frame.left) < 1 && Math.abs(home.frame.right - home.portrait.right) < 1, `${label}: artwork has side padding`);
-          assert.ok(home.portrait.width >= (twoColumns ? 359 : Math.min(size.width - 40, 560) * .72 - 1), `${label}: artwork is too small`);
-          assert.ok(home.nav.top >= home.heading.bottom - 1 && home.nav.bottom <= home.intro.top + 1, `${label}: links do not sit between the name and the intro`);
-          if (twoColumns) assert.ok(home.frame.right <= home.intro.left - 40 && home.frame.top <= home.heading.top + 1, `${label}: artwork does not sit beside the reading column`);
-          else assert.ok(home.frame.top > home.bio.bottom, `${label}: artwork does not follow the words`);
+          assert.ok(Math.abs(home.portrait.width - home.intro.width) < 1);
+          assert.ok(home.nav.top >= home.bio.bottom && home.frame.top > home.nav.bottom);
+          assert.ok(Math.abs(home.frame.left - home.intro.left) < 1);
+          assert.equal(home.bioSize, 13);
           assert.ok(home.heading.width > 20 && home.heading.height > 20, `${label}: no visible Home heading`);
           assert.ok(home.headingSize >= 23, `${label}: Home heading is too small`);
           assert.equal(home.introSize, home.bioSize, `${label}: paragraphs use different type sizes`);
           assert.equal(home.introLine, home.bioLine, `${label}: paragraphs use different line heights`);
-          assert.ok(home.bioSize >= 18, `${label}: paragraphs are too small`);
+          assert.match(await page.locator(".intro").evaluate(el => getComputedStyle(el).fontFamily), /monospace/);
           assert.ok(Math.abs(home.intro.width - home.bio.width) < 1, `${label}: paragraphs have different widths`);
           assert.ok(home.intro.width >= lastCopyWidth - 1, `${label}: copy narrows on a wider viewport`);
           lastCopyWidth = home.intro.width;
@@ -127,9 +127,9 @@ test("words-first Home and Projects stay simple and usable", async () => {
           assert.ok(Math.abs(home.bioTextLeft - home.intro.left) < 1, `${label}: blurb alignment`);
           assert.equal(home.reveal, "none", `${label}: artwork visible by default`);
           assert.equal(home.citations.length, 2, `${label}: missing source links`);
-          assert.equal(home.links.length, 4);
+          assert.equal(home.links.length, 5);
           for (const link of home.links) assert.ok(link.href && link.rect.width >= 43 && link.rect.height >= 43, `${label}: small or dead link`);
-          if (size.width === 320) assert.ok(home.links.every(link => Math.abs(link.rect.top - home.links[0].rect.top) < 1), `${label}: Home navigation wraps and delays the intro`);
+          assert.ok(home.links.some(link => link.href === "https://noahhova.bearblog.dev/"));
           assert.ok(home.contact.width >= 43 && home.contact.height >= 43, `${label}: small Contact link`);
           assert.equal(await page.getByRole("link", { name: "Contact" }).getAttribute("href"), "mailto:me@noahhova.com");
           assert.equal(await page.getByRole("link", { name: "Projects" }).getAttribute("href"), "#projects");
@@ -160,6 +160,7 @@ test("words-first Home and Projects stay simple and usable", async () => {
         }
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.goto(base);
+        await page.locator(".portrait-frame").waitFor();
         await page.evaluate(() => { document.documentElement.style.zoom = "200%"; });
         const zoom = await page.evaluate(() => ({
           width: document.documentElement.scrollWidth,
@@ -178,7 +179,7 @@ test("words-first Home and Projects stay simple and usable", async () => {
         await page.goForward();
         await page.locator("#home-title").waitFor();
         const contact = page.getByRole("link", { name: "Contact" });
-        for (let tab = 0; tab < 5 && !(await contact.evaluate(el => el === document.activeElement)); tab++) await page.keyboard.press(type === webkit ? "Alt+Tab" : "Tab");
+        for (let tab = 0; tab < 10 && !(await contact.evaluate(el => el === document.activeElement)); tab++) await page.keyboard.press("Tab");
         assert.equal(await contact.evaluate(el => el === document.activeElement), true, `${type.name()}: Contact cannot be reached by keyboard`);
         assert.equal(await contact.evaluate(el => getComputedStyle(el).outlineStyle), "solid", `${type.name()}: Contact has no keyboard focus state`);
         await page.waitForFunction(() => [...document.querySelectorAll(".copy-block .color-cell")].every(cell => cell.style.getPropertyValue("--sample")));
@@ -294,7 +295,7 @@ test("README stays readable and consistent without JavaScript", async () => {
           assert.equal(layout.body, homeType.body);
           assert.equal(layout.heading, homeType.heading);
           assert.ok(parseFloat(layout.headingSize) >= parseFloat(homeType.headingSize));
-          assert.equal(layout.introSize, size.width <= 600 ? "18px" : homeType.introSize);
+          assert.equal(layout.introSize, homeType.introSize);
           assert.ok(layout.rawBottom <= size.height - 16, "agent file link is below the first screen");
           assert.equal(await page.locator(".document-bar a").getAttribute("href"), "/llms.txt");
           for (const link of await page.locator("nav a, .source a, .facts a").all()) {
@@ -314,7 +315,7 @@ test("README stays readable and consistent without JavaScript", async () => {
         await navPage.close();
         const raw = await page.request.get(base + "llms.txt");
         assert.equal(raw.status(), 200);
-        const rawText = await raw.text();
+        const rawText = (await raw.text()).replaceAll("\r\n", "\n");
         assert.match(rawText, /^# Noah Hova\n\n> .*\n/);
         for (const repo of ["deep-ml", "smart-door-chain-release", "noahhova.com", "Sightcuit"]) assert.ok(rawText.includes(`github.com/nohov/${repo}`), `llms.txt omits ${repo}`);
         assert.deepEqual(errors, []);

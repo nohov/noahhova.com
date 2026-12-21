@@ -71,27 +71,28 @@ function App() {
   return <main>
     {view === "home" ? <section className="home" id="top" aria-labelledby="home-title">
       <div className="home-column">
-        <h1 id="home-title">Noah Hova</h1>
-        <nav className="site-links" aria-label="Links">
-          <a href="https://github.com/nohov" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="mailto:me@noahhova.com">Contact</a>
-          <a href="#projects">Projects</a>
-          <a href="/ai.html">AI profile</a>
-        </nav>
+        <h1 id="home-title">Hi, I'm Noah Hova</h1>
         <div className="copy-block" ref={copyRef}>
           <span id="copy-help" className="visually-hidden">Focus a paragraph and press Enter to reveal Queens in its text. Press Escape to clear.</span>
           <p className="intro" tabIndex="0" aria-describedby="copy-help" aria-keyshortcuts="Enter Escape" onKeyDown={onCopyKeyDown}>{colorText("I like small, stubborn problems. I build software, experiment with hardware, and write my own solutions to math and machine learning problems.")}</p>
-          <p className="bio" tabIndex="0" aria-describedby="copy-help" aria-keyshortcuts="Enter Escape" onKeyDown={onCopyKeyDown}>{colorText("I think AI may eventually do most of our work better than we can. That leaves an older question: what makes a life good when ability is no longer rare? ")}<a href="https://aristotle.johnhboyer.com/EN/book/1/" target="_blank" rel="noreferrer">{colorText("Aristotle")}</a>{colorText(" located the good life in virtuous activity; ")}<a href="https://texts.stoameditation.com/read/meditations/8/59" target="_blank" rel="noreferrer">{colorText("Marcus Aurelius")}</a>{colorText(" wrote that we exist for one another. I suspect helping someone matters for more than the result. If a machine can do the job better, what are we still doing for each other?")}</p>
+          <p className="bio" tabIndex="0" aria-describedby="copy-help" aria-keyshortcuts="Enter Escape" onKeyDown={onCopyKeyDown}>{colorText("I think AI may eventually do most of our work better than we can. That leaves an older question: what makes a life good when ability is no longer rare? ")}<a tabIndex="0" href="https://aristotle.johnhboyer.com/EN/book/1/" target="_blank" rel="noreferrer">{colorText("Aristotle")}</a>{colorText(" located the good life in virtuous activity; ")}<a tabIndex="0" href="https://texts.stoameditation.com/read/meditations/8/59" target="_blank" rel="noreferrer">{colorText("Marcus Aurelius")}</a>{colorText(" wrote that we exist for one another. I suspect helping someone matters for more than the result. If a machine can do the job better, what are we still doing for each other?")}</p>
         </div>
+        <nav className="site-links" aria-label="Links">
+          <a tabIndex="0" href="https://github.com/nohov" target="_blank" rel="noreferrer">GitHub</a>
+          <a tabIndex="0" href="mailto:me@noahhova.com">Contact</a>
+          <a tabIndex="0" href="#projects">Projects</a>
+          <a tabIndex="0" href="https://noahhova.bearblog.dev/">Writing</a>
+          <a tabIndex="0" href="/ai.html">AI profile</a>
+        </nav>
       </div>
       <picture className="portrait-frame"><source srcSet={sculptureAvif} type="image/avif" /><img className="portrait" src={sculpture} width="1080" height="1512" alt="Cobalt halftone sculpture with a raised hand" /></picture>
     </section> : <section className="projects" id="projects" aria-labelledby="projects-title">
       <h1 id="projects-title">Projects</h1>
-      <article><h2>Deep-ML</h2><p>My own Python solutions to machine learning and math practice problems.</p><a href="https://github.com/nohov/deep-ml" target="_blank" rel="noreferrer">Deep-ML on GitHub</a></article>
-      <article><h2>Smart door-chain release</h2><p>A printable servo mount and spool designed to release an existing door chain remotely. This prototype has not been physically fitted or security tested.</p><a href="https://github.com/nohov/smart-door-chain-release" target="_blank" rel="noreferrer">Door-chain prototype on GitHub</a></article>
-      <article><h2>This website</h2><p>Source code for this personal website.</p><a href="https://github.com/nohov/noahhova.com" target="_blank" rel="noreferrer">Site source on GitHub</a></article>
-      <article><h2>ScavScrap</h2><p>A guided electronics lesson using smart glasses is planned. A working relay streams camera frames to a laptop.</p><a href="https://github.com/nohov/Sightcuit" target="_blank" rel="noreferrer">ScavScrap on GitHub</a></article>
-      <nav className="site-links" aria-label="Links"><a href="#top">Home</a><a href="mailto:me@noahhova.com">Contact</a><a href="/ai.html">AI profile</a><a href="https://github.com/nohov?tab=repositories" target="_blank" rel="noreferrer">All GitHub repositories</a></nav>
+      <article><h2>Deep-ML</h2><p>My own Python solutions to machine learning and math practice problems.</p><a tabIndex="0" href="https://github.com/nohov/deep-ml" target="_blank" rel="noreferrer">Deep-ML on GitHub</a></article>
+      <article><h2>Smart door-chain release</h2><p>A printable servo mount and spool designed to release an existing door chain remotely. This prototype has not been physically fitted or security tested.</p><a tabIndex="0" href="https://github.com/nohov/smart-door-chain-release" target="_blank" rel="noreferrer">Door-chain prototype on GitHub</a></article>
+      <article><h2>This website</h2><p>Source code for this personal website.</p><a tabIndex="0" href="https://github.com/nohov/noahhova.com" target="_blank" rel="noreferrer">Site source on GitHub</a></article>
+      <article><h2>ScavScrap</h2><p>A guided electronics lesson using smart glasses is planned. A working relay streams camera frames to a laptop.</p><a tabIndex="0" href="https://github.com/nohov/Sightcuit" target="_blank" rel="noreferrer">ScavScrap on GitHub</a></article>
+      <nav className="site-links" aria-label="Links"><a tabIndex="0" href="#top">Home</a><a tabIndex="0" href="mailto:me@noahhova.com">Contact</a><a tabIndex="0" href="/ai.html">AI profile</a><a tabIndex="0" href="https://github.com/nohov?tab=repositories" target="_blank" rel="noreferrer">All GitHub repositories</a></nav>
     </section>}
   </main>;
 }
