@@ -99,7 +99,7 @@ test("words-first Home and Projects stay simple and usable", async () => {
           assert.equal(home.nestedSheetCount, 0, `${label}: nested white strip returned`);
           assert.equal(home.decorationCount, 0, `${label}: decoration competes with the sculpture`);
           assert.equal(home.frameInset, 0, `${label}: padding shrinks the artwork`);
-          assert.equal(home.heading.top, size.width <= 600 ? 32 : 72);
+          assert.equal(home.heading.top, size.width <= 600 ? 60 : 72);
           assert.equal(home.headingSize, 26);
           assert.ok(Math.abs(home.portrait.left - home.frame.left) < 1 && Math.abs(home.frame.right - home.portrait.right) < 1, `${label}: artwork has side padding`);
           assert.ok(Math.abs(home.portrait.width - home.intro.width) < 1);
@@ -321,6 +321,52 @@ test("README stays readable and consistent without JavaScript", async () => {
         for (const repo of ["deep-ml", "smart-door-chain-release", "noahhova.com", "Sightcuit"]) assert.ok(rawText.includes(`github.com/nohov/${repo}`), `llms.txt omits ${repo}`);
         assert.deepEqual(errors, []);
         await page.close();
+      } finally { await browser.close(); }
+    }
+  } finally { await server.close(); }
+});
+
+test("the icon switcher links the personal site and agent profile", async () => {
+  const server = await createServer({ server: { host: "127.0.0.1", port: 0 } });
+  await server.listen();
+  const base = "http://127.0.0.1:" + server.httpServer.address().port;
+  try {
+    for (const type of [chromium, firefox, webkit]) {
+      const browser = await type.launch();
+      try {
+        const page = await browser.newPage();
+        const links = page.locator(".editions a");
+        const active = page.locator(".editions [aria-current=page]");
+        for (const path of ["/patent", "/patent/", "/patent/index.html"]) {
+          await page.goto(base + path);
+          assert.equal(page.url(), base + "/");
+        }
+        await page.setViewportSize({ width: 320, height: 568 });
+        await page.locator("#home-title").waitFor();
+        await page.getByRole("link", { name: "Projects", exact: true }).click();
+        await page.locator("#projects-title").waitFor();
+        assert.equal(page.url(), base + "/#projects");
+        await links.first().press("Enter");
+        await page.locator("#home-title").waitFor();
+        assert.equal(page.url(), base + "/#top");
+        assert.equal(await page.evaluate(() => scrollY), 0);
+        for (const name of ["Personal site", "Agent profile"]) {
+          assert.equal(await links.count(), 2);
+          assert.equal((await page.locator(".editions").textContent()).trim(), "");
+          assert.equal(await active.getAttribute("aria-label"), name);
+          for (const link of await links.all()) {
+            const icon = link.locator("svg");
+            assert.equal(await icon.count(), 1);
+            assert.ok(await icon.evaluate(el => getComputedStyle(el).stroke === getComputedStyle(el).color && el.getBBox().width > 0));
+            const box = await link.boundingBox();
+            assert.ok(box.height >= 44 && box.width >= 44);
+          }
+          const target = name === "Personal site" ? "Agent profile" : "Personal site";
+          await page.getByRole("link", { name: target, exact: true }).click();
+        }
+        await page.locator("#home-title").waitFor();
+        await page.goBack();
+        assert.equal(await active.getAttribute("aria-label"), "Agent profile");
       } finally { await browser.close(); }
     }
   } finally { await server.close(); }

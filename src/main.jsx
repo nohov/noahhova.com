@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@ui-sdk/react/button";
 import sculpture from "./assets/cobalt-engraving-1080x1512.png";
 import sculptureAvif from "./assets/cobalt-engraving-1080x1512.avif";
 import queens from "./assets/background-variants/queens-desktop.jpg";
@@ -7,6 +8,29 @@ import "./styles.css";
 
 const currentView = () => location.hash === "#projects" ? "projects" : "home";
 const colorText = text => Array.from(text, (letter, index) => <span className="color-cell" key={index}>{letter}</span>);
+
+function EditionSwitch() {
+  return (
+    <nav id="top" className="editions" aria-label="Site edition">
+      <Button render={<a href="#top" />} aria-label="Personal site" title="Personal site" aria-current="page">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 3l18 7-8 3-3 8Z" />
+            <path d="M13 13l7 7" />
+          </svg>
+        </span>
+      </Button>
+      <Button render={<a href="/ai.html" />} aria-label="Agent profile" title="Agent profile">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="7" width="16" height="13" rx="3" />
+            <path d="M12 7V3H9M2 12v3m20-3v3M9 12v3m6-3v3" />
+          </svg>
+        </span>
+      </Button>
+    </nav>
+  );
+}
 
 function App() {
   const [view, setView] = useState(currentView);
@@ -69,7 +93,7 @@ function App() {
   }, [view]);
 
   return <main>
-    {view === "home" ? <section className="home" id="top" aria-labelledby="home-title">
+    {view === "home" ? <section className="home" aria-labelledby="home-title">
       <div className="home-column">
         <h1 id="home-title">Hi, I'm Noah Hova</h1>
         <div className="copy-block" ref={copyRef}>
@@ -97,4 +121,9 @@ function App() {
   </main>;
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  <>
+    <EditionSwitch />
+    <App />
+  </>
+);

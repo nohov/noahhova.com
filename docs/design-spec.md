@@ -8,6 +8,12 @@ Sources:
 - `emil-design-eng`, for the motion rules.
 - The current `src/styles.css` and `AGENTS.md` release gates.
 
+## Control preference (2026-12-21)
+
+Noah selected **Floating** for the edition switch. Use it as the reference for similar compact controls on this site. Keep the surrounding page flat and typographic. Use a soft rectangle with nested corners, a fine ink outline, a short centered divider and monochrome outline icons. Give the active choice a white surface with a slight lift over a cool gray track. Reserve shadows for the control.
+
+The reference in [editions.css](../public/editions.css) uses a 112 by 40 px track, 12 px outer corners, about 4 px of inset, an 8 px inner radius and 18 px icons. Keep tap targets at least 44 px tall. Respect reduced motion and retain a visible keyboard focus ring.
+
 ## 1. Direction
 
 The site is a printed page, not an app: one ink, white paper, and color only as a reward.

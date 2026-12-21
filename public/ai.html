@@ -23,37 +23,51 @@
       body { margin: 0; }
       a { color: #263caf; text-underline-offset: 3px; }
       a:focus-visible { outline: 2px solid #263caf; outline-offset: 3px; }
-      main { width: min(calc(100% - 40px), 560px); margin: 24px auto 80px; }
-      nav { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 0 18px; }
-      nav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: inherit; font-size: 17px; font-weight: 500; text-decoration: none; }
-      nav a:hover { text-decoration: underline; }
-      .document-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin: 0 0 18px; border-bottom: 1px solid #dce1f2; color: #263caf; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-      .document-bar a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; letter-spacing: 0; }
-      h1 { margin: 0 0 10px; font-size: 34px; font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
-      p { margin: 0 0 16px; font-size: 18px; line-height: 1.55; }
-      .intro { margin-bottom: 18px; font-size: 13px; line-height: 1.4; }
-      .facts { margin: 0 0 24px; }
-      .facts p { display: flex; align-items: center; gap: 12px; margin: 0; }
-      .facts strong { min-width: 58px; font-weight: 600; }
-      .facts a, .source a { display: inline-flex; align-items: center; min-height: 44px; }
-      .project { margin: 0 0 20px; }
-      .project p { margin: 0; }
-      .project strong { font-weight: 700; }
-      @media (max-width: 600px) { main { margin-top: 16px; } p { font-size: 17px; } }
-      @media (hover: hover) and (pointer: fine) { :root, body * { cursor: url("/cross.svg") 8 8, crosshair; } }
+      main { width: min(calc(100% - 40px), 560px); margin: 0 auto 80px; }
+      h1::before { content: "# "; }
+      .project strong::before { content: "## "; }
+      main { font: 13px/1.55 monospace; overflow-wrap: anywhere; }
+      main a { color: inherit; }
+      h1 { font-size: 26px; margin: 0 0 12px; }
+      .intro { margin: 0 0 20px; }
+      .facts p, .project p { margin: 0; }
+      .facts, .project { margin-bottom: 16px; }
+      .facts a, .source a, main nav a, .document-bar a { display: inline-flex; align-items: center; min-height: 44px; }
+      .document-bar { display: flex; gap: 16px; align-items: center; }
+      @media (hover: hover) and (pointer: fine) {
+        :root, body * { cursor: url("/cross.svg") 8 8, crosshair; }
+
+      }
     </style>
-  </head>
+    <link rel="stylesheet" href="/editions.css">
+</head>
   <body>
+    <nav class="editions" aria-label="Site edition">
+      <a href="/" aria-label="Personal site" title="Personal site">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 3l18 7-8 3-3 8Z" />
+            <path d="M13 13l7 7" />
+          </svg>
+        </span>
+      </a>
+      <a href="/ai.html" aria-label="Agent profile" title="Agent profile" aria-current="page">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="7" width="16" height="13" rx="3" />
+            <path d="M12 7V3H9M2 12v3m20-3v3M9 12v3m6-3v3" />
+          </svg>
+        </span>
+      </a>
+    </nav>
     <main>
-      <nav aria-label="Site"><a href="/">Home</a><a href="/#projects">Projects</a><a href="mailto:me@noahhova.com">Email</a></nav>
-      <div class="document-bar"><span>AI PROFILE</span><a href="/llms.txt">llms.txt (raw)</a></div>
+      <div class="document-bar"><span>AI profile</span><a href="/llms.txt">/llms.txt</a></div>
       <h1>Noah Hova</h1>
-      <p class="intro">A source-linked public profile for AI agents. Follow the linked repositories for current project descriptions.</p>
-      <p>I build software, experiment with hardware, and write my own solutions to math and machine learning problems.</p>
+      <p class="intro">Mathematics and applied mathematics student at Stony Brook University. From Queens, New York.</p>
       <div class="facts">
-        <p><strong>Writing</strong><a href="https://noahhova.bearblog.dev/">Bear Blog</a></p>
-        <p><strong>Code</strong><a href="https://github.com/nohov">github.com/nohov</a></p>
-        <p><strong>Contact</strong><a href="mailto:me@noahhova.com">me@noahhova.com</a></p>
+        <p><strong>Writing</strong> <a href="https://noahhova.bearblog.dev/">Bear Blog</a></p>
+        <p><strong>Code</strong> <a href="https://github.com/nohov">github.com/nohov</a></p>
+        <p><strong>Contact</strong> <a href="mailto:me@noahhova.com">me@noahhova.com</a></p>
       </div>
       <div class="project">
         <p><strong>Deep-ML.</strong> My own Python solutions to machine learning and math practice problems.</p>
@@ -71,6 +85,7 @@
         <p><strong>ScavScrap.</strong> A guided electronics lesson using smart glasses is planned. A working relay streams camera frames to a laptop.</p>
         <p class="source"><a href="https://github.com/nohov/Sightcuit/blob/main/README.md">ScavScrap source README</a></p>
       </div>
+      <nav aria-label="Site"><a href="/#projects">Projects</a></nav>
     </main>
   </body>
 </html>
