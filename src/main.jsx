@@ -128,6 +128,7 @@ function App() {
             <li>{colorText("Traded equities in high school instead of paying attention (400k)")}</li>
             <li>{colorText("Built ")}<a tabIndex="0" href="https://stonybrookmaps.com/" target="_blank" rel="noreferrer">{colorText("Stony Brook Maps")}</a></li>
             <li>{colorText("Studying math at Stony Brook, from Queens")}</li>
+            <li>{colorText("Based in NYC")}</li>
           </ul>
         </div>
         <nav className="site-links" aria-label="Links">
