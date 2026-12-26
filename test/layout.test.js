@@ -220,6 +220,8 @@ test("white Shell profile works without JavaScript", async () => {
         await navPage.locator("h1").waitFor();
         assert.match(navPage.url(), /ai\.html$/);
         await navPage.close();
+        const icon = await page.request.get(base + "favicon.png");
+        assert.match(icon.headers()["content-type"], /image\/png/, "favicon is missing");
         const raw = await page.request.get(base + "llms.txt");
         assert.equal(raw.status(), 200);
         const rawText = (await raw.text()).replaceAll("\r\n", "\n");
