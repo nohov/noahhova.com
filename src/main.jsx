@@ -1,8 +1,9 @@
 import { createRoot } from "react-dom/client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@ui-sdk/react/button";
 import sculpture from "./assets/cobalt-engraving-1080x1512.png";
 import sculptureAvif from "./assets/cobalt-engraving-1080x1512.avif";
+import { bindPill } from "./pill.js";
 import "./styles.css";
 
 const currentView = () => ["#projects", "#patent"].includes(location.hash) ? location.hash.slice(1) : "home";
@@ -207,14 +208,22 @@ function Patent() {
   </section>;
 }
 
-function EditionSwitch() {
+function EditionSwitch({ view }) {
   return (
-    <nav id="top" className="editions" aria-label="Site edition">
-      <Button render={<a href="#top" />} aria-label="Personal site" title="Personal site" aria-current="page">
+    <nav id="top" ref={bindPill} className="editions" aria-label="Site edition">
+      <Button render={<a href="#top" />} aria-label="Personal site" title="Personal site" aria-current={view === "patent" ? undefined : "page"}>
         <span aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M3 3l18 7-8 3-3 8Z" />
             <path d="M13 13l7 7" />
+          </svg>
+        </span>
+      </Button>
+      <Button render={<a href="#patent" />} aria-label="Patent" title="Patent" aria-current={view === "patent" ? "page" : undefined}>
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 3H6v18h13V8Z" />
+            <path d="M14 3v5h5M9 12h7M9 16h7" />
           </svg>
         </span>
       </Button>
@@ -239,7 +248,14 @@ function App() {
     return () => removeEventListener("hashchange", syncView);
   }, []);
 
-  return <main>
+  // A tab picked halfway down a page should open at the top.
+  const shownView = useRef(view);
+  useEffect(() => {
+    if (shownView.current !== view) scrollTo(0, 0);
+    shownView.current = view;
+  }, [view]);
+
+  return <><EditionSwitch view={view} /><main>
     {view === "home" ? <section className="home" aria-labelledby="home-title">
       <div className="home-column">
         <h1 id="home-title">Noah Hova</h1>
@@ -272,12 +288,7 @@ function App() {
       </article>)}
       <nav className="site-links" aria-label="Links"><a href="#top">Home</a><CopyEmail>Copy email</CopyEmail><a href="/ai.html">AI profile</a><a href="https://github.com/nohov?tab=repositories" target="_blank" rel="noreferrer">All GitHub repositories</a></nav>
     </section>}
-  </main>;
+  </main></>;
 }
 
-createRoot(document.getElementById("root")).render(
-  <>
-    <EditionSwitch />
-    <App />
-  </>
-);
+createRoot(document.getElementById("root")).render(<App />);

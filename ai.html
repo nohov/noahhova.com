@@ -60,6 +60,14 @@
           </svg>
         </span>
       </a>
+      <a href="/#patent" aria-label="Patent" title="Patent">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 3H6v18h13V8Z" />
+            <path d="M14 3v5h5M9 12h7M9 16h7" />
+          </svg>
+        </span>
+      </a>
       <a href="/ai.html" aria-label="Agent profile" title="Agent profile" aria-current="page">
         <span aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -88,5 +96,9 @@
       </div>
       <footer><a href="/llms.txt">/llms.txt</a></footer>
     </main>
+    <script type="module">
+      import { bindPill } from "/src/pill.js";
+      bindPill(document.querySelector(".editions"));
+    </script>
   </body>
 </html>

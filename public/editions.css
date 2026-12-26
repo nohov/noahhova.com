@@ -1,36 +1,46 @@
-/* Floating switch. Keep the 40px track inside the larger touch targets. */
+/* Floating switch. Keep the 40px track inside the larger touch targets. src/pill.js makes it draggable. */
 .editions {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 1;
   isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 112px;
+  width: 168px;
   height: 72px;
   margin: 0 auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
-.editions::before, .editions::after {
+.editions[data-dragging], .editions[data-dragging] * { cursor: grabbing; }
+.editions::before {
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
-}
-.editions::before {
   width: 100%;
   height: 40px;
   border-radius: 12px;
   background: #e6e7ea;
   box-shadow: inset 0 0 0 1px #242529, inset 0 1px 3px #1111;
 }
-.editions::after {
+.editions a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
   width: 1px;
   height: 16px;
   background: #303136;
 }
 .editions a {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 50%;
+  width: 56px;
   min-height: 44px;
   border-radius: 10px;
   color: #65666b;

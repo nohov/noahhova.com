@@ -202,7 +202,7 @@ test("Patent page fits every screen and says it is not a real patent", async () 
           }
         }
         await page.goto(base);
-        await page.getByRole("link", { name: "Patent" }).click();
+        await page.locator(".site-links").getByRole("link", { name: "Patent" }).click();
         await page.locator("#patent-title").waitFor();
         await page.goBack();
         await page.locator("#home-title").waitFor();
@@ -294,7 +294,7 @@ test("the icon switcher links the personal site and agent profile", async () => 
         assert.equal(page.url(), base + "/#top");
         assert.equal(await page.evaluate(() => scrollY), 0);
         for (const name of ["Personal site", "Agent profile"]) {
-          assert.equal(await links.count(), 2);
+          assert.equal(await links.count(), 3);
           assert.equal((await page.locator(".editions").textContent()).trim(), "");
           assert.equal(await active.getAttribute("aria-label"), name);
           for (const link of await links.all()) {
@@ -310,6 +310,64 @@ test("the icon switcher links the personal site and agent profile", async () => 
         await page.locator("#home-title").waitFor();
         await page.goBack();
         assert.equal(await active.getAttribute("aria-label"), "Agent profile");
+      } finally { await browser.close(); }
+    }
+  } finally { await server.close(); }
+});
+
+test("pill drags anywhere without opening a tab, and stays put", async () => {
+  const server = await createServer({ server: { host: "127.0.0.1", port: 0 } });
+  await server.listen();
+  const base = `http://127.0.0.1:${server.httpServer.address().port}/`;
+  try {
+    for (const type of [chromium, firefox, webkit]) {
+      const browser = await type.launch();
+      try {
+        const page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
+        const errors = [];
+        page.on("pageerror", e => errors.push(e.message));
+        const pill = page.locator(".editions");
+        const near = async (x, y, message) => {
+          const box = await pill.boundingBox();
+          assert.ok(Math.abs(box.x - x) < 2 && Math.abs(box.y - y) < 2, `${type.name()}: ${message} (${box.x}, ${box.y})`);
+        };
+        await page.goto(base);
+        await pill.waitFor();
+        const home = await pill.boundingBox();
+        // Press on the Patent tab, so a drag that starts on a link is covered.
+        const grab = async (x, y) => {
+          const box = await pill.boundingBox();
+          await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+          await page.mouse.down();
+          await page.mouse.move(box.x + box.width / 2 + x, box.y + box.height / 2 + y, { steps: 6 });
+          await page.waitForTimeout(50);
+        };
+        await grab(-200, 300);
+        await page.mouse.up();
+        await near(home.x - 200, home.y + 300, "pill did not follow the pointer");
+        assert.equal(page.url(), base, "drag opened a tab");
+        await grab(100, 100);
+        await page.keyboard.press("Escape");
+        await page.mouse.up();
+        await near(home.x - 200, home.y + 300, "Escape did not cancel the drag");
+        await pill.locator("a").first().focus();
+        await page.keyboard.press("Shift+ArrowRight");
+        await near(home.x - 184, home.y + 300, "keyboard did not move the pill");
+        await page.goto(base + "ai.html");
+        await page.waitForFunction(() => document.querySelector(".editions").style.transform);
+        await near(home.x - 184, home.y + 300, "agent page forgot the position");
+        await page.setViewportSize({ width: 320, height: 300 });
+        await page.waitForTimeout(50);
+        const small = await pill.boundingBox();
+        assert.ok(small.x >= 0 && small.y >= 0 && small.x + small.width <= 320 && small.y + small.height <= 300, `${type.name()}: pill is off screen`);
+        await page.getByRole("link", { name: "Patent", exact: true }).click();
+        await page.locator("#patent-title").waitFor();
+        assert.equal(await page.locator(".editions [aria-current=page]").getAttribute("aria-label"), "Patent");
+        await page.evaluate(() => scrollTo(0, 2000));
+        await page.getByRole("link", { name: "Personal site", exact: true }).click();
+        await page.locator("#home-title").waitFor();
+        await page.waitForFunction(() => scrollY === 0);
+        assert.deepEqual(errors, []);
       } finally { await browser.close(); }
     }
   } finally { await server.close(); }
