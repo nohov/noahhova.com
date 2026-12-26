@@ -410,7 +410,7 @@ test("pill drags anywhere without opening a tab, and stays put", async () => {
 
 test("build links the agent page itself, not a raw copy", async () => {
   // Without 404.html, Cloudflare Pages answers every unknown address with Home.
-  for (const file of ["404.html", "favicon.svg", "apple-touch-icon.png"]) assert.ok(existsSync(`public/${file}`), `${file} is missing`);
+  for (const file of ["404.html", "favicon.ico", "icon-192.png", "apple-touch-icon.png"]) assert.ok(existsSync(`public/${file}`), `${file} is missing`);
   const { output } = await build({ logLevel: "silent", build: { write: false } });
   const home = output.find(file => file.fileName === "index.html").source;
   assert.match(home, /<link\s+rel="alternate" href="\/ai\.html"/);
