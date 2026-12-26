@@ -116,13 +116,13 @@ test("words-first Home and Projects stay simple and usable", async () => {
           assert.ok(Math.abs(home.portrait.width / home.portrait.height - 5 / 7) < .01, `${label}: portrait proportions`);
           assert.equal(await page.locator(".intro > li").count(), 4, `${label}: Home should list four lines`);
           assert.equal(await page.locator(".home p").count(), 0, `${label}: Home has text beyond the list`);
-          assert.equal(await page.locator(".intro > li").count(), 4);
           assert.equal(home.introSize, 13);
           assert.equal(home.links.length, 7);
           assert.deepEqual(await page.locator(".home .social:has(svg)").evaluateAll(links => links.map(link => [link.getAttribute("aria-label"), link.getAttribute("href")])), [
             ["GitHub", "https://github.com/nohov"], ["X", "https://x.com/NoahHova"],
             ["LinkedIn", "https://www.linkedin.com/in/noahhova/"], ["Contact", "mailto:me@noahhova.com"],
           ], `${label}: social icons`);
+          assert.ok(home.contact.top + 1 >= home.links.find(link => link.href === "/ai.html").rect.bottom, `${label}: icons are not under the text links`);
           for (const link of home.links) assert.ok(link.href && link.rect.width >= 43 && link.rect.height >= 43, `${label}: small or dead link`);
           assert.ok(home.links.some(link => link.href === "https://noahhova.bearblog.dev/"));
           assert.ok(home.contact.width >= 43 && home.contact.height >= 43, `${label}: small Contact link`);
@@ -174,7 +174,7 @@ test("words-first Home and Projects stay simple and usable", async () => {
         await page.goForward();
         await page.locator("#home-title").waitFor();
         const contact = page.getByRole("link", { name: "Contact" });
-        for (let tab = 0; tab < 10 && !(await contact.evaluate(el => el === document.activeElement)); tab++) await page.keyboard.press("Tab");
+        for (let tab = 0; tab < 14 && !(await contact.evaluate(el => el === document.activeElement)); tab++) await page.keyboard.press("Tab");
         assert.equal(await contact.evaluate(el => el === document.activeElement), true, `${type.name()}: Contact cannot be reached by keyboard`);
         assert.equal(await contact.evaluate(el => getComputedStyle(el).outlineStyle), "solid", `${type.name()}: Contact has no keyboard focus state`);
         await page.waitForFunction(() => [...document.querySelectorAll(".copy-block .color-cell")].every(cell => cell.style.getPropertyValue("--sample")));

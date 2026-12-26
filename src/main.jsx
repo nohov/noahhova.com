@@ -131,12 +131,14 @@ function App() {
           </ul>
         </div>
         <nav className="site-links" aria-label="Links">
-          {socials.map(({ name, href, paths, dot }) => <a className="social" key={name} tabIndex="0" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={name} title={name}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">{paths.map(d => <path key={d} pathLength="1" d={d} />)}{dot && <circle cx="7.5" cy="7.5" r="1.4" />}</svg>
-          </a>)}
           <a tabIndex="0" href="#projects">Projects</a>
           <a tabIndex="0" href="https://noahhova.bearblog.dev/">Writing</a>
           <a tabIndex="0" href="/ai.html">AI profile</a>
+          <div className="socials">
+            {socials.map(({ name, href, paths, dot }) => <a className="social" key={name} tabIndex="0" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={name} title={name}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">{paths.map(d => <path key={d} pathLength="1" d={d} />)}{dot && <circle cx="7.5" cy="7.5" r="1.4" />}</svg>
+            </a>)}
+          </div>
         </nav>
       </div>
       <picture className="portrait-frame"><source srcSet={sculptureAvif} type="image/avif" /><img className="portrait" src={sculpture} width="1080" height="1512" alt="Cobalt halftone sculpture with a raised hand" /></picture>
