@@ -4,19 +4,29 @@ import { Button } from "@ui-sdk/react/button";
 import sculpture from "./assets/cobalt-engraving-1080x1512.png";
 import sculptureAvif from "./assets/cobalt-engraving-1080x1512.avif";
 import queens from "./assets/background-variants/queens-desktop.jpg";
+import { Patent } from "./Patent.jsx";
+import { bindPill } from "./pill.js";
 import "./styles.css";
 
-const currentView = () => location.hash === "#projects" ? "projects" : "home";
+const currentView = () => ["#projects", "#patent"].includes(location.hash) ? location.hash.slice(1) : "home";
 const colorText = text => Array.from(text, (letter, index) => <span className="color-cell" key={index}>{letter}</span>);
 
-function EditionSwitch() {
+function EditionSwitch({ view }) {
   return (
-    <nav id="top" className="editions" aria-label="Site edition">
-      <Button render={<a href="#top" />} aria-label="Personal site" title="Personal site" aria-current="page">
+    <nav id="top" ref={bindPill} className="editions" aria-label="Site edition">
+      <Button render={<a href="#top" />} aria-label="Personal site" title="Personal site" aria-current={view === "patent" ? undefined : "page"}>
         <span aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M3 3l18 7-8 3-3 8Z" />
             <path d="M13 13l7 7" />
+          </svg>
+        </span>
+      </Button>
+      <Button render={<a href="#patent" />} aria-label="Patent" title="Patent" aria-current={view === "patent" ? "page" : undefined}>
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 3H6v18h13V8Z" />
+            <path d="M14 3v5h5M9 12h7M9 16h7" />
           </svg>
         </span>
       </Button>
@@ -92,14 +102,25 @@ function App() {
     };
   }, [view]);
 
-  return <main>
+  // A tab picked halfway down a page should open at the top.
+  const shownView = useRef(view);
+  useEffect(() => {
+    if (shownView.current !== view) scrollTo(0, 0);
+    shownView.current = view;
+  }, [view]);
+
+  return <><EditionSwitch view={view} /><main>
     {view === "home" ? <section className="home" aria-labelledby="home-title">
       <div className="home-column">
         <h1 id="home-title">Hi, I'm Noah Hova</h1>
         <div className="copy-block" ref={copyRef}>
-          <span id="copy-help" className="visually-hidden">Focus a paragraph and press Enter to reveal Queens in its text. Press Escape to clear.</span>
-          <p className="intro" tabIndex="0" aria-describedby="copy-help" aria-keyshortcuts="Enter Escape" onKeyDown={onCopyKeyDown}>{colorText("I like small, stubborn problems. I build software, experiment with hardware, and write my own solutions to math and machine learning problems.")}</p>
-          <p className="bio" tabIndex="0" aria-describedby="copy-help" aria-keyshortcuts="Enter Escape" onKeyDown={onCopyKeyDown}>{colorText("I think AI may eventually do most of our work better than we can. That leaves an older question: what makes a life good when ability is no longer rare? ")}<a tabIndex="0" href="https://aristotle.johnhboyer.com/EN/book/1/" target="_blank" rel="noreferrer">{colorText("Aristotle")}</a>{colorText(" located the good life in virtuous activity; ")}<a tabIndex="0" href="https://texts.stoameditation.com/read/meditations/8/59" target="_blank" rel="noreferrer">{colorText("Marcus Aurelius")}</a>{colorText(" wrote that we exist for one another. I suspect helping someone matters for more than the result. If a machine can do the job better, what are we still doing for each other?")}</p>
+          <span id="copy-help" className="visually-hidden">Focus the list and press Enter to reveal Queens in its text. Press Escape to clear.</span>
+          <ul className="intro" tabIndex="0" aria-describedby="copy-help" aria-keyshortcuts="Enter Escape" onKeyDown={onCopyKeyDown}>
+            <li>{colorText("Founded ")}<a tabIndex="0" href="https://www.respeaktherapy.com/" target="_blank" rel="noreferrer">{colorText("Respeak")}</a></li>
+            <li>{colorText("Traded equities in high school instead of paying attention (400k)")}</li>
+            <li>{colorText("Built ")}<a tabIndex="0" href="https://stonybrookmaps.com/" target="_blank" rel="noreferrer">{colorText("Stony Brook Maps")}</a></li>
+            <li>{colorText("Studying math at Stony Brook, from Queens")}</li>
+          </ul>
         </div>
         <nav className="site-links" aria-label="Links">
           <a tabIndex="0" href="https://github.com/nohov" target="_blank" rel="noreferrer">GitHub</a>
@@ -110,7 +131,7 @@ function App() {
         </nav>
       </div>
       <picture className="portrait-frame"><source srcSet={sculptureAvif} type="image/avif" /><img className="portrait" src={sculpture} width="1080" height="1512" alt="Cobalt halftone sculpture with a raised hand" /></picture>
-    </section> : <section className="projects" id="projects" aria-labelledby="projects-title">
+    </section> : view === "patent" ? <Patent /> : <section className="projects" id="projects" aria-labelledby="projects-title">
       <h1 id="projects-title">Projects</h1>
       <article><h2>Deep-ML</h2><p>My own Python solutions to machine learning and math practice problems.</p><a tabIndex="0" href="https://github.com/nohov/deep-ml" target="_blank" rel="noreferrer">Deep-ML on GitHub</a></article>
       <article><h2>Smart door-chain release</h2><p>A printable servo mount and spool designed to release an existing door chain remotely. This prototype has not been physically fitted or security tested.</p><a tabIndex="0" href="https://github.com/nohov/smart-door-chain-release" target="_blank" rel="noreferrer">Door-chain prototype on GitHub</a></article>
@@ -118,12 +139,7 @@ function App() {
       <article><h2>ScavScrap</h2><p>A guided electronics lesson using smart glasses is planned. A working relay streams camera frames to a laptop.</p><a tabIndex="0" href="https://github.com/nohov/Sightcuit" target="_blank" rel="noreferrer">ScavScrap on GitHub</a></article>
       <nav className="site-links" aria-label="Links"><a tabIndex="0" href="#top">Home</a><a tabIndex="0" href="mailto:me@noahhova.com">Contact</a><a tabIndex="0" href="/ai.html">AI profile</a><a tabIndex="0" href="https://github.com/nohov?tab=repositories" target="_blank" rel="noreferrer">All GitHub repositories</a></nav>
     </section>}
-  </main>;
+  </main></>;
 }
 
-createRoot(document.getElementById("root")).render(
-  <>
-    <EditionSwitch />
-    <App />
-  </>
-);
+createRoot(document.getElementById("root")).render(<App />);

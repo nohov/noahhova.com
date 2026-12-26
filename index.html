@@ -3,13 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Noah Hova — software, hardware experiments, math, and machine learning." />
-    <link rel="alternate" href="/ai.html" type="text/html" title="Source-linked AI profile" />
-    <title>Noah Hova</title>
+    <meta name="description" content="Noah Hova builds software, experiments with hardware, and solves math and machine learning problems. From Queens, New York, studying mathematics at Stony Brook University." />
+    <link vite-ignore rel="alternate" href="/ai.html" type="text/html" title="Source-linked AI profile" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://noahhova.com/" />
+    <title>Noah Hova — Software, Hardware, and Machine Learning</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", "name": "Noah Hova", "url": "https://noahhova.com/" },
+          {
+            "@type": "ProfilePage",
+            "url": "https://noahhova.com/",
+            "mainEntity": {
+              "@type": "Person",
+              "@id": "https://noahhova.com/#noah",
+              "name": "Noah Hova",
+              "url": "https://noahhova.com/",
+              "description": "Builds software, experiments with hardware, and solves math and machine learning problems.",
+              "homeLocation": { "@type": "Place", "name": "Queens, New York" },
+              "affiliation": { "@type": "CollegeOrUniversity", "name": "Stony Brook University" },
+              "sameAs": ["https://github.com/nohov"]
+            }
+          }
+        ]
+      }
+    </script>
     <link rel="stylesheet" href="/editions.css">
-</head>
+  </head>
   <body>
-    <div id="root"></div>
+    <!-- Static copy for crawlers and first paint; React replaces it. -->
+    <div id="root"><nav class="editions" aria-label="Site edition"></nav><main><section class="home"><div class="home-column"><h1>Hi, I'm Noah Hova</h1><ul class="intro"><li>Founded <a href="https://www.respeaktherapy.com/">Respeak</a></li><li>Traded equities in high school instead of paying attention (400k)</li><li>Built <a href="https://stonybrookmaps.com/">Stony Brook Maps</a></li><li>Studying math at Stony Brook, from Queens</li></ul></div></section></main></div>
+    <script>if (["#projects", "#patent"].includes(location.hash)) document.getElementById("root").textContent = "";</script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

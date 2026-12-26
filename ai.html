@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Noah Hova's source-linked AI profile: contact and public projects." />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text README" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://noahhova.com/ai" />
     <title>Noah Hova — AI profile</title>
     <script type="application/ld+json">
       {
@@ -12,7 +15,9 @@
         "@type": "ProfilePage",
         "mainEntity": {
           "@type": "Person",
+          "@id": "https://noahhova.com/#noah",
           "name": "Noah Hova",
+          "url": "https://noahhova.com/",
           "sameAs": "https://github.com/nohov"
         }
       }
@@ -55,6 +60,14 @@
           </svg>
         </span>
       </a>
+      <a href="/#patent" aria-label="Patent" title="Patent">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 3H6v18h13V8Z" />
+            <path d="M14 3v5h5M9 12h7M9 16h7" />
+          </svg>
+        </span>
+      </a>
       <a href="/ai.html" aria-label="Agent profile" title="Agent profile" aria-current="page">
         <span aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -83,5 +96,9 @@
       </div>
       <footer><a href="/llms.txt">/llms.txt</a></footer>
     </main>
+    <script type="module">
+      import { bindPill } from "/src/pill.js";
+      bindPill(document.querySelector(".editions"));
+    </script>
   </body>
 </html>

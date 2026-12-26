@@ -4,7 +4,11 @@ Challenge assumptions and report evidence plainly. A design score is a judgment,
 
 ## Current scope
 
-Build a words-first white Home (the "Margin" layout Noah picked) with no header, decorative cards, or dividers: name, compact links, a short personal intro, then a separate AI/philosophy blurb, followed on phones by the approved 5:7 cobalt engraving from GitHub. From 1080px wide, the engraving holds still in a left column beside the reading column. Display the whole image without cropping and describe it accurately as a sculpture; Noah has not supplied a personal portrait. Keep both paragraphs close with matching typography and width. Selecting text in either paragraph reveals image-sampled Queens colors only inside the selected characters, as in the Starry reference. The effect has no visible button. Keep Projects and the standalone AI-readable `/ai.html` and `/llms.txt` reachable. Project claims must come from public sources and distinguish prototypes from finished work.
+Keep the monospace design Noah chose (confirmed 2026-12-26): a single monospace column, `#` headings, the cobalt cross cursor, and the sculpture below the words. Do not restyle or replace Home or Projects unless Noah asks for that specifically; a request to publish or add something is not permission to change the layout.
+
+Home text is only Noah's four bullet lines and the link row. The AI/philosophy blurb lives on Patent (`/#patent`), a page laid out like a published patent with line diagrams and no photos; it must keep its visible "Not an actual patent" notice. Selecting Home text reveals image-sampled Queens colors. Display the whole sculpture without cropping and describe it accurately; Noah has not supplied a personal portrait. The icon pill has Personal, Patent and Agent tabs, can be dragged anywhere, and remembers its place (`public/editions.css`, `src/pill.js`). Keep Projects and the standalone AI-readable `/ai.html` and `/llms.txt` reachable. Project claims must come from public sources and distinguish prototypes from finished work.
+
+Publishing: noahhova.com is the Cloudflare Pages project `noahhova`, uploaded by hand from `dist` with `--branch codex/site-progression`. A GitHub push does not update it.
 
 Site structure: technical writing lives on Bear Blog at `https://noahhova.bearblog.dev`. Add a Writing link to Home, `/ai.html`, and `/llms.txt` only once that URL returns 200. The portfolio will become a separate WebGPU site that Noah is building: a 3D version of his room. Keep Projects as the accessible 2D list. Do not build 3D in this repo. Add a link to the room once it has a URL.
 
@@ -31,7 +35,7 @@ Sequence: critic → implementer → independent QA → implementer fixes → in
 
 - Home and Projects each show one visible main view, and every visible link has a working destination.
 - `/#projects` and `/ai.html` open directly; Home and browser Back work. The AI page is readable without JavaScript and `/llms.txt` resolves.
-- Home is white by default. Selecting even a few characters in either paragraph, or across both, reveals varied Queens colors only in the selection; unselected text and space remain white. Clearing selection restores the page. Keyboard users can focus either paragraph, press Enter to reveal, and Escape to clear. The text stays readable and still, with no wipe or stagger.
+- Home is white by default. Selecting even a few characters of the list reveals varied Queens colors only in the selection; unselected text and space remain white. Clearing selection restores the page. Keyboard users can focus the list, press Enter to reveal, and Escape to clear. The text stays readable and still, with no wipe or stagger.
 - No clipped title, copy, or contact controls and no horizontal overflow at 320×568, 375×667, 390×844, 430×932, 440×956, tablet, and desktop sizes.
 - Primary phone navigation, contact, and project links are at least 44×44 CSS pixels, allowing one pixel for rounding.
 - Production build and Chromium, Firefox, and WebKit browser tests pass with no page errors.
