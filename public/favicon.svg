@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <linearGradient id="g" x2="1" y2="1">
-    <stop stop-color="#7d9bff" />
-    <stop offset=".55" stop-color="#263caf" />
-    <stop offset="1" stop-color="#141f6b" />
-  </linearGradient>
-  <rect width="32" height="32" rx="8" fill="url(#g)" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><radialGradient id="c" cx=".5" cy="1.1" r="1"><stop stop-color="#e4efff"/><stop offset=".3" stop-color="#6d9bff"/><stop offset=".65" stop-color="#2a45d0"/><stop offset="1" stop-color="#131c66"/></radialGradient><rect width="32" height="32" rx="8" fill="url(#c)"/></svg>
