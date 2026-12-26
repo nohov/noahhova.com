@@ -415,3 +415,24 @@ test("build links the agent page itself, not a raw copy", async () => {
   assert.match(home, /<link\s+rel="alternate" href="\/ai\.html"/);
   assert.deepEqual(output.map(file => file.fileName).filter(name => name.endsWith(".html")).sort(), ["ai.html", "index.html"]);
 });
+
+test("forced dark mode does not box the sculpture", async () => {
+  const server = await createServer({ server: { host: "127.0.0.1", port: 0 } });
+  await server.listen();
+  const base = `http://127.0.0.1:${server.httpServer.address().port}/`;
+  const shoot = async (path, args) => {
+    const browser = await chromium.launch({ args });
+    try {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme: "dark" });
+      await page.goto(base + path);
+      if (!path) await page.locator(".portrait").evaluate(img => img.decode());
+      return await page.screenshot({ fullPage: true });
+    } finally { await browser.close(); }
+  };
+  try {
+    for (const path of ["", "ai.html"]) {
+      const [normal, forced] = await Promise.all([shoot(path, []), shoot(path, ["--blink-settings=forceDarkModeEnabled=true"])]);
+      assert.ok(normal.equals(forced), `${path || "Home"} changes under forced dark mode`);
+    }
+  } finally { await server.close(); }
+});

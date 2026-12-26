@@ -1,4 +1,6 @@
 :root {
+  /* Stops phone browsers from forcing dark mode, which boxed the sculpture. */
+  color-scheme: only light;
   --paper: #fff;
   --ink: #20232b;
   --line: #e5e7ee;
