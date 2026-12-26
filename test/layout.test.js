@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "playwright";
-import { createServer } from "vite";
+import { build, createServer } from "vite";
 
 const sizes = [{ width: 320, height: 568 }, { width: 375, height: 667 }, { width: 390, height: 844 }, { width: 430, height: 932 }, { width: 440, height: 956 }, { width: 768, height: 1024 }, { width: 899, height: 900 }, { width: 900, height: 900 }, { width: 1079, height: 900 }, { width: 1080, height: 900 }, { width: 1440, height: 900 }];
 
@@ -371,4 +371,11 @@ test("pill drags anywhere without opening a tab, and stays put", async () => {
       } finally { await browser.close(); }
     }
   } finally { await server.close(); }
+});
+
+test("build links the agent page itself, not a raw copy", async () => {
+  const { output } = await build({ logLevel: "silent", build: { write: false } });
+  const home = output.find(file => file.fileName === "index.html").source;
+  assert.match(home, /<link\s+rel="alternate" href="\/ai\.html"/);
+  assert.deepEqual(output.map(file => file.fileName).filter(name => name.endsWith(".html")).sort(), ["ai.html", "index.html"]);
 });
