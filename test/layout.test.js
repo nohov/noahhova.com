@@ -91,9 +91,9 @@ test("words-first Home and Projects stay simple and usable", async () => {
           assert.ok(Math.abs(home.bioTextLeft - home.intro.left) < 1, `${label}: blurb alignment`);
           assert.equal(home.reveal, "none", `${label}: artwork visible by default`);
           assert.equal(home.citations.length, 2, `${label}: missing source links`);
-          assert.equal(home.links.length, 6);
+          assert.equal(home.links.length, 7);
           for (const link of home.links) assert.ok(link.works && link.rect.width >= 43 && link.rect.height >= 43, `${label}: small or dead link`);
-          if (size.width === 320) assert.ok(home.links.slice(0, 2).every(link => Math.abs(link.rect.top - home.links[0].rect.top) < 1), `${label}: Home navigation wraps and delays the intro`);
+          if (size.width === 320) assert.ok(home.links.slice(0, 3).every(link => Math.abs(link.rect.top - home.links[0].rect.top) < 1), `${label}: Home navigation wraps and delays the intro`);
           assert.ok(home.contact.width >= 43 && home.contact.height >= 43, `${label}: small Email link`);
           assert.equal(await page.locator('a[href^="mailto:"]').count(), 0, "Email should copy, not open a mail app");
           assert.equal(await page.getByRole("link", { name: "Projects" }).getAttribute("href"), "#projects");
@@ -174,6 +174,44 @@ test("words-first Home and Projects stay simple and usable", async () => {
   } finally { await server.close(); }
 });
 
+test("Patent page fits every screen and says it is not a real patent", async () => {
+  const server = await createServer({ server: { host: "127.0.0.1", port: 0 } });
+  await server.listen();
+  const base = `http://127.0.0.1:${server.httpServer.address().port}/`;
+  try {
+    for (const type of [chromium, firefox, webkit]) {
+      const browser = await type.launch();
+      try {
+        const page = await browser.newPage();
+        const errors = [];
+        page.on("pageerror", e => errors.push(e.message));
+        for (const size of sizes) {
+          const label = `${type.name()} ${size.width}`;
+          await page.setViewportSize(size);
+          await page.goto(base + "#patent");
+          await page.getByRole("heading", { level: 1, name: "Noah Hova" }).waitFor();
+          assert.equal(await page.locator("main > section").count(), 1);
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: Patent overflows`);
+          assert.ok(await page.getByText("Not an actual patent or application.").isVisible(), `${label}: missing notice`);
+          const claims = await page.locator(".patent ol > li").count();
+          assert.equal(await page.locator(".patent img, .patent picture").count(), 0, `${label}: Patent has a photo`);
+          assert.ok((await page.locator(".patent .count").textContent()).startsWith(`${claims} Claims`), `${label}: claim count is wrong`);
+          for (const link of await page.locator(".patent .site-links a, .references a").all()) {
+            const rect = await link.boundingBox();
+            assert.ok((await link.getAttribute("href")) && (size.width >= 800 || (rect.width >= 43 && rect.height >= 43)), `${label}: small or dead Patent link`);
+          }
+        }
+        await page.goto(base);
+        await page.getByRole("link", { name: "Patent" }).click();
+        await page.locator("#patent-title").waitFor();
+        await page.goBack();
+        await page.locator("#home-title").waitFor();
+        assert.deepEqual(errors, []);
+      } finally { await browser.close(); }
+    }
+  } finally { await server.close(); }
+});
+
 test("white Shell profile works without JavaScript", async () => {
   const server = await createServer({ server: { host: "127.0.0.1", port: 0 } });
   await server.listen();
@@ -245,10 +283,7 @@ test("the icon switcher links the personal site and agent profile", async () => 
         const page = await browser.newPage();
         const links = page.locator(".editions a");
         const active = page.locator(".editions [aria-current=page]");
-        for (const path of ["/patent", "/patent/", "/patent/index.html"]) {
-          await page.goto(base + path);
-          assert.equal(page.url(), base + "/");
-        }
+        await page.goto(base);
         await page.setViewportSize({ width: 320, height: 568 });
         await page.locator("#home-title").waitFor();
         await page.getByRole("link", { name: "Projects", exact: true }).click();
