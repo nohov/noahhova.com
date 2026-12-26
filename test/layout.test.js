@@ -413,6 +413,11 @@ test("build links the agent page itself, not a raw copy", async () => {
   for (const file of ["404.html", "favicon.ico", "icon-192.png", "apple-touch-icon.png"]) assert.ok(existsSync(`public/${file}`), `${file} is missing`);
   const { output } = await build({ logLevel: "silent", build: { write: false } });
   const home = output.find(file => file.fileName === "index.html").source;
+  // Styles need hashed names, or returning visitors mix an old cached file with new markup.
+  for (const page of output.filter(file => file.fileName.endsWith(".html"))) {
+    const styles = [...page.source.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(match => match[1]);
+    assert.ok(styles.length && styles.every(href => /^\/assets\/.+-[\w-]{8}\.css$/.test(href)), `${page.fileName}: ${styles}`);
+  }
   assert.match(home, /<link\s+rel="alternate" href="\/ai\.html"/);
   assert.deepEqual(output.map(file => file.fileName).filter(name => name.endsWith(".html")).sort(), ["ai.html", "index.html"]);
 });
