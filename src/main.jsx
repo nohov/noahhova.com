@@ -11,11 +11,12 @@ import "./styles.css";
 const currentView = () => ["#projects", "#patent"].includes(location.hash) ? location.hash.slice(1) : "home";
 const colorText = text => Array.from(text, (letter, index) => <span className="color-cell" key={index}>{letter}</span>);
 
-// Icon paths: Simple Icons (CC0). Email is a plain outline envelope.
+// Icon paths: Tabler Icons (MIT), as used by It's Hover. The LinkedIn letters are redrawn.
 const socials = [
-  { name: "GitHub", href: "https://github.com/nohov", d: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" },
-  { name: "X", href: "https://x.com/NoahHova", d: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/noahhova/", d: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" },
+  { name: "GitHub", href: "https://github.com/nohov", paths: ["M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"] },
+  { name: "X", href: "https://x.com/NoahHova", paths: ["M4 4l11.733 16h4.267l-11.733 -16l-4.267 0", "M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"] },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/noahhova/", paths: ["M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z", "M7.5 11v6", "M11.5 17v-6", "M11.5 13.5a2.5 2.5 0 0 1 5 0V17"], dot: true },
+  { name: "Contact", href: "mailto:me@noahhova.com", paths: ["M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10", "M3 7l9 6l9 -6"] },
 ];
 
 function EditionSwitch({ view }) {
@@ -130,8 +131,9 @@ function App() {
           </ul>
         </div>
         <nav className="site-links" aria-label="Links">
-          {socials.map(({ name, href, d }) => <a className="social" key={name} tabIndex="0" href={href} target="_blank" rel="noreferrer" aria-label={name} title={name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg></a>)}
-          <a className="social" tabIndex="0" href="mailto:me@noahhova.com" aria-label="Contact" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" className="outline"><rect x="2" y="4.5" width="20" height="15" rx="2" /><path d="m2.5 6 9.5 7 9.5-7" /></svg></a>
+          {socials.map(({ name, href, paths, dot }) => <a className="social" key={name} tabIndex="0" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={name} title={name}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{paths.map(d => <path key={d} pathLength="1" d={d} />)}{dot && <circle cx="7.5" cy="7.5" r="1.4" />}</svg>
+          </a>)}
           <a tabIndex="0" href="#projects">Projects</a>
           <a tabIndex="0" href="https://noahhova.bearblog.dev/">Writing</a>
           <a tabIndex="0" href="/ai.html">AI profile</a>
