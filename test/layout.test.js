@@ -114,8 +114,12 @@ test("words-first Home and Projects stay simple and usable", async () => {
           assert.notEqual(home.image.filter, "none", `${label}: sculpture color grade is missing`);
           if (type === chromium) assert.match(home.image.source, /\.avif(?:\?|$)/, "modern browser did not use smaller image");
           assert.ok(Math.abs(home.portrait.width / home.portrait.height - 5 / 7) < .01, `${label}: portrait proportions`);
-          assert.equal(await page.locator(".intro > li").count(), 4, `${label}: Home should list four lines`);
-          assert.equal(await page.locator(".intro > li").last().textContent(), "Based in NYC");
+          assert.deepEqual(await page.locator(".intro > li").allTextContents(), [
+            "Founded Respeak",
+            "Traded equities in high school instead of paying attention (400k)",
+            "Studying math at Stony Brook",
+            "Based in NYC",
+          ], label);
           assert.equal(await page.locator(".home p").count(), 0, `${label}: Home has text beyond the list`);
           assert.equal(home.introSize, 13);
           assert.equal(home.links.length, 7);
@@ -424,6 +428,7 @@ test("build links the agent page itself, not a raw copy", async () => {
     assert.ok(styles.length && styles.every(href => /^\/assets\/.+-[\w-]{8}\.css$/.test(href)), `${page.fileName}: ${styles}`);
   }
   assert.doesNotMatch(home, /stonybrookmaps/i);
+  assert.match(home, /Studying math at Stony Brook<\/li>/);
   assert.match(home, /<link\s+rel="alternate" href="\/ai\.html"/);
   assert.deepEqual(output.map(file => file.fileName).filter(name => name.endsWith(".html")).sort(), ["ai.html", "index.html"]);
 });

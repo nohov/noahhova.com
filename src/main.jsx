@@ -126,7 +126,7 @@ function App() {
           <ul className="intro" tabIndex="0" aria-describedby="copy-help" aria-keyshortcuts="Enter Escape" onKeyDown={onCopyKeyDown}>
             <li>{colorText("Founded ")}<a tabIndex="0" href="https://www.respeaktherapy.com/" target="_blank" rel="noreferrer">{colorText("Respeak")}</a></li>
             <li>{colorText("Traded equities in high school instead of paying attention (400k)")}</li>
-            <li>{colorText("Studying math at Stony Brook, from Queens")}</li>
+            <li>{colorText("Studying math at Stony Brook")}</li>
             <li>{colorText("Based in NYC")}</li>
           </ul>
         </div>
