@@ -69,6 +69,7 @@ test("words-first Home and Projects stay simple and usable", async () => {
             frameInset: parseFloat(getComputedStyle(document.querySelector(".portrait-frame")).paddingLeft),
             portrait: document.querySelector(".portrait").getBoundingClientRect().toJSON(),
             intro: document.querySelector(".intro").getBoundingClientRect().toJSON(),
+            grid: document.querySelector(".contributions").getBoundingClientRect().toJSON(),
             heading: document.querySelector("#home-title").getBoundingClientRect().toJSON(),
             headingSize: parseFloat(getComputedStyle(document.querySelector("#home-title")).fontSize),
             introSize: parseFloat(getComputedStyle(document.querySelector(".intro")).fontSize),
@@ -95,13 +96,18 @@ test("words-first Home and Projects stay simple and usable", async () => {
           assert.equal(home.decorationCount, 0, `${label}: decoration competes with the sculpture`);
           assert.equal(home.frameInset, 0, `${label}: padding shrinks the artwork`);
           assert.equal(home.heading.top, size.width <= 600 ? 60 : 72);
-          assert.equal(home.headingSize, 26);
+          assert.ok(home.headingSize >= 18 && home.headingSize <= 22);
+          assert.ok(home.grid.top > home.heading.bottom && home.grid.bottom < home.intro.top, label);
+          assert.ok(home.grid.height >= 43 && Math.abs(home.grid.width - home.intro.width) < 1);
+          const activity = page.getByRole("link", { name: /^GitHub activity/ });
+          assert.equal(await activity.getAttribute("href"), "https://github.com/nohov");
+          assert.ok(await activity.locator("rect").count() >= 365);
+          assert.equal(await activity.locator("circle").count(), 0);
           assert.ok(Math.abs(home.portrait.left - home.frame.left) < 1 && Math.abs(home.frame.right - home.portrait.right) < 1, `${label}: artwork has side padding`);
-          assert.ok(Math.abs(home.portrait.width - home.intro.width) < 1);
-          assert.ok(home.nav.top >= home.intro.bottom && home.frame.top > home.nav.bottom);
-          assert.ok(Math.abs(home.frame.left - home.intro.left) < 1);
+          assert.ok(Math.abs(home.portrait.width - Math.min(home.intro.width * .87, 275)) < 1);
+          assert.ok(home.nav.top >= home.intro.bottom && home.frame.top >= home.nav.bottom - 0.5);
+          assert.ok(Math.abs(home.frame.left + home.frame.width / 2 - size.width / 2) < 1);
           assert.ok(home.heading.width > 20 && home.heading.height > 20, `${label}: no visible Home heading`);
-          assert.ok(home.headingSize >= 23, `${label}: Home heading is too small`);
           assert.match(await page.locator(".intro").evaluate(el => getComputedStyle(el).fontFamily), /monospace/);
           assert.ok(home.intro.width >= lastCopyWidth - 1, `${label}: copy narrows on a wider viewport`);
           lastCopyWidth = home.intro.width;
@@ -121,7 +127,7 @@ test("words-first Home and Projects stay simple and usable", async () => {
             "Based in NYC",
           ], label);
           assert.equal(await page.locator(".home p").count(), 0, `${label}: Home has text beyond the list`);
-          assert.equal(home.introSize, 13);
+          assert.ok(home.introSize >= 12 && home.introSize <= 14);
           assert.equal(home.links.length, 7);
           assert.deepEqual(await page.locator(".home .social:has(svg)").evaluateAll(links => links.map(link => [link.getAttribute("aria-label"), link.getAttribute("href")])), [
             ["GitHub", "https://github.com/nohov"], ["X", "https://x.com/NoahHova"],

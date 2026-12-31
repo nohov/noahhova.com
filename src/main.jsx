@@ -4,6 +4,7 @@ import { Button } from "@ui-sdk/react/button";
 import sculpture from "./assets/cobalt-engraving-1080x1512.png";
 import sculptureAvif from "./assets/cobalt-engraving-1080x1512.avif";
 import queens from "./assets/background-variants/queens-desktop.jpg";
+import { ContributionGrid } from "./ContributionGrid.jsx";
 import { Patent } from "./Patent.jsx";
 import { bindPill } from "./pill.js";
 import "./styles.css";
@@ -121,6 +122,7 @@ function App() {
     {view === "home" ? <section className="home" aria-labelledby="home-title">
       <div className="home-column">
         <h1 id="home-title">Hi, I'm Noah Hova</h1>
+        <ContributionGrid />
         <div className="copy-block" ref={copyRef}>
           <span id="copy-help" className="visually-hidden">Focus the list and press Enter to reveal Queens in its text. Press Escape to clear.</span>
           <ul className="intro" tabIndex="0" aria-describedby="copy-help" aria-keyshortcuts="Enter Escape" onKeyDown={onCopyKeyDown}>
