@@ -122,14 +122,14 @@ test("words-first Home and Projects stay simple and usable", async () => {
           ], label);
           assert.equal(await page.locator(".home p").count(), 0, `${label}: Home has text beyond the list`);
           assert.equal(home.introSize, 13);
-          assert.equal(home.links.length, 7);
+          assert.equal(home.links.length, 6);
           assert.deepEqual(await page.locator(".home .social:has(svg)").evaluateAll(links => links.map(link => [link.getAttribute("aria-label"), link.getAttribute("href")])), [
             ["GitHub", "https://github.com/nohov"], ["X", "https://x.com/NoahHova"],
             ["LinkedIn", "https://www.linkedin.com/in/noahhova/"], ["Contact", "mailto:me@noahhova.com"],
           ], `${label}: social icons`);
           assert.ok(home.contact.top + 1 >= home.links.find(link => link.href === "/ai.html").rect.bottom, `${label}: icons are not under the text links`);
           for (const link of home.links) assert.ok(link.href && link.rect.width >= 43 && link.rect.height >= 43, `${label}: small or dead link`);
-          assert.ok(home.links.some(link => link.href === "https://noahhova.bearblog.dev/"));
+          assert.ok(!home.links.some(link => link.href.includes("bearblog.dev")));
           assert.ok(home.contact.width >= 43 && home.contact.height >= 43, `${label}: small Contact link`);
           assert.equal(await page.getByRole("link", { name: "Contact" }).getAttribute("href"), "mailto:me@noahhova.com");
           assert.equal(await page.getByRole("link", { name: "Projects" }).getAttribute("href"), "#projects");

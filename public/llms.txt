@@ -7,7 +7,6 @@
 ## Canonical profile
 
 - [AI profile](https://noahhova.com/ai.html): Human-readable public profile.
-- [Writing](https://noahhova.bearblog.dev/)
 - [Public code](https://github.com/nohov): GitHub profile.
 - [Contact](mailto:me@noahhova.com): Email.
 
