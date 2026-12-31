@@ -132,6 +132,7 @@ function App() {
         </div>
         <nav className="site-links" aria-label="Links">
           <a tabIndex="0" href="#projects">Projects</a>
+          <a tabIndex="0" href="https://noahhova.bearblog.dev/">Writing</a>
           <a tabIndex="0" href="/ai.html">AI profile</a>
           <div className="socials">
             {socials.map(({ name, href, paths, dot }) => <a className="social" key={name} tabIndex="0" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={name} title={name}>
