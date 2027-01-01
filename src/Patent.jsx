@@ -21,7 +21,7 @@ const philosophy = <>I think AI may eventually do most of our work better than w
 
 // Laid out like a published patent. Keep the (*) notice, and keep claims to public facts.
 const patentNo = "NH 001";
-const patentDate = "Dec. 25, 2026";
+const patentDate = "July 25, 2007";
 
 function Box({ x, y, width = 140, label, number }) {
   return <g><rect x={x} y={y} width={width} height="56" /><text x={x + width / 2} y={y + 25}>{label}</text><text className="numeral" x={x + width / 2} y={y + 44}>{number}</text></g>;
