@@ -243,6 +243,22 @@ test("Patent page fits every screen and says it is not a real patent", async () 
           await page.getByRole("heading", { level: 1, name: "Noah Hova" }).waitFor();
           assert.equal(await page.locator("main > section").count(), 1);
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${label}: Patent overflows`);
+          assert.match((await page.locator(".patent header").innerText()).replace(/\s+/g, " "), /\(45\) Date of Patent: July 25, 2007/);
+          assert.equal(await page.locator(".sheet-header").count(), 4);
+          assert.ok((await page.locator(".sheet-header").allInnerTexts()).every(text => text.includes("July 25, 2007")), `${label}: drawing sheet date differs`);
+          if (size.width < 800) {
+            const fit = await page.evaluate(() => {
+              const sheet = document.querySelector(".sheet").getBoundingClientRect();
+              const header = document.querySelector(".patent header");
+              const front = document.querySelector(".front");
+              return { sheetLeft: sheet.left, sheetRight: sheet.right, fontSize: parseFloat(getComputedStyle(front).fontSize), headerColumns: getComputedStyle(header).gridTemplateColumns.split(" ").length, frontColumns: getComputedStyle(front).gridTemplateColumns.split(" ").length, clipped: [header, front, ...front.querySelectorAll(".field")].some(element => element.scrollWidth > element.clientWidth + 1) };
+            });
+            assert.ok(fit.sheetLeft >= 7 && fit.sheetRight <= size.width - 7, `${label}: sheet does not fit phone`);
+            assert.ok(fit.fontSize >= 11.5, `${label}: patent text too small`);
+            assert.equal(fit.headerColumns, 2, `${label}: patent heading lost its two-column print layout`);
+            assert.equal(fit.frontColumns, 2, `${label}: patent abstract lost its two-column print layout`);
+            assert.equal(fit.clipped, false, `${label}: patent text is clipped`);
+          }
           assert.ok(await page.getByText("Not an actual patent or application.").isVisible(), `${label}: missing notice`);
           assert.match(await page.locator(".specification").innerText(), /I think AI may eventually/, `${label}: philosophy text is missing`);
           const claims = await page.locator(".patent ol > li").count();

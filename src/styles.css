@@ -103,5 +103,23 @@ h1::before { content: "#" / ""; position: absolute; right: 100%; margin-right: 4
   .line-numbers { display: block; position: absolute; inset: 0; overflow: hidden; text-align: center; font-size: 13px; }
   .line-numbers span { display: block; height: calc(5 * var(--lh)); padding-top: calc(4 * var(--lh)); }
 }
+@media (max-width: 799px) {
+  .patent { --lh: clamp(15px, 3.8vw, 17px); --measure: calc(100% - 16px); font-size: clamp(11.5px, 3vw, 13px); }
+  .sheet { padding: 12px 0; }
+  .barcode { width: min(42%, 180px); margin-bottom: 8px; font-size: 8px; line-height: 11px; }
+  .barcode i { height: 22px; }
+  .patent header, .front { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .patent header { padding-bottom: 8px; font-size: clamp(9px, 2.4vw, 11px); line-height: var(--lh); }
+  .patent .kind { font-size: clamp(14px, 4.4vw, 20px); }
+  .surname { padding-left: 18px; }
+  .front { padding-top: 8px; }
+  .front > div + div { padding-left: 8px; border-left: 1px solid #000; }
+  .field { grid-template-columns: 18px minmax(0, 1fr); gap: 3px; }
+  .patent .field { margin-bottom: 6px; }
+  #patent-title { font-size: clamp(10px, 3vw, 14px); }
+  .sheet-header { gap: 0 8px; }
+  .columns { columns: 2; column-gap: 12px; }
+  .abstract, .columns p, .columns li { text-align: left; hyphens: none; }
+}
 /* Published references are set tight; keep full tap targets on touch screens and phones. */
 @media (min-width: 800px) and (pointer: fine) { .references a { min-height: 0; } }
