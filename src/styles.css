@@ -26,6 +26,10 @@ a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
 .contributions rect:hover { stroke: #162275; }
 .portrait-frame { display: block; width: min(87%, 275px); margin: 0 auto; }
 .portrait { display: block; width: 100%; height: auto; aspect-ratio: 5 / 7; filter: contrast(1.14); }
+@media (max-width: 600px) {
+  .portrait-frame { position: relative; aspect-ratio: 1080 / 870; overflow: hidden; }
+  .portrait { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center; }
+}
 .site-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 12px 0 20px; }
 .home .site-links { margin: .65em 0 0; column-gap: 1.5em; }
 .site-links a, .projects article a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: inherit; }

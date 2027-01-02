@@ -119,7 +119,8 @@ test("words-first Home and Projects stay simple and usable", async () => {
           assert.equal(home.image.alt, "Cobalt halftone sculpture with a raised hand");
           assert.notEqual(home.image.filter, "none", `${label}: sculpture color grade is missing`);
           if (type === chromium) assert.match(home.image.source, /\.avif(?:\?|$)/, "modern browser did not use smaller image");
-          assert.ok(Math.abs(home.portrait.width / home.portrait.height - 5 / 7) < .01, `${label}: portrait proportions`);
+          assert.ok(Math.abs(home.portrait.width / home.portrait.height - (size.width <= 600 ? 1080 / 870 : 5 / 7)) < .01, `${label}: portrait proportions`);
+          if (size.width <= 600) assert.equal(await page.locator(".portrait").evaluate(img => getComputedStyle(img).objectFit), "cover", `${label}: mobile white bands remain`);
           assert.deepEqual(await page.locator(".intro > li").allTextContents(), [
             "Founded Respeak",
             "Traded equities in high school instead of paying attention (400k)",
